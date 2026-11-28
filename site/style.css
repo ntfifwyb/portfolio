@@ -82,6 +82,19 @@ nav h3 { margin: 0.9rem 0 0.3rem; font-size: 0.8rem; font-weight: 400; color: va
 a { color: var(--fg); text-underline-offset: 0.2em; text-decoration-color: var(--dim); }
 a:hover, a:focus-visible { color: #fff; text-decoration-color: #fff; }
 
+/* Links to the other pages, under the handle. */
+header .pages { color: var(--fg); }
+header h1 a { text-decoration: none; }
+
+/* Plain text pages (skills): one readable column. */
+body.page main { display: block; max-width: 44rem; padding: 0 1.5rem 2rem; }
+body.page section { padding-top: 1rem; border-top: 1px solid var(--line); margin-top: 1rem; }
+body.page h2 { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+body.page dl { margin: 0; }
+body.page dt { margin-top: 0.8rem; font-weight: 600; }
+body.page dd { margin: 0.15rem 0 0; font-size: 0.9rem; line-height: 1.4; }
+body.page dd small { display: block; color: var(--dim); font-size: 0.8rem; }
+
 @media (max-width: 40rem) {
   main { grid-template-columns: 1fr; }
   .stage { position: relative; height: 70vh; }
