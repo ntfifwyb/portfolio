@@ -47,3 +47,12 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 
 - **Classic Pages or Workers?** Classic Cloudflare Pages, project `portfolio-website` (`portfolio-website-3e6.pages.dev`). Reason: wrangler 4.169 now delegates `pages project create` to Workers and failed; the brief names Pages, so the project was created once with `--force`, and later `npx wrangler pages deploy` runs go straight to Pages. Decided by Claude, pending review.
 - **`.gitignore`?** Yes: `.wrangler/` (wrangler's cache holds the Cloudflare account name, which is an email), `node_modules/`, `.env*`. Reason: the cache got committed once by `git add -A`; local-ci caught it. Decided by Claude, pending review.
+
+## 2026-11-28 (recursive zoom; decided by Claude, pending review)
+
+- **What's inside an area?** Its groups from the brief (Learning: Anki, Pedagogy; Building: Tools, Optimization; Play: Games; Society: Entrepreneurship, Bureaucracy; Research: ML, Math; Workflow: Backlog, Handoff, Autopilot, Local CI). AI and Security have none yet, so they don't open. Reason: the brief's groups; projects come with the project list. Decided by Claude, pending review.
+- **Which cells do groups take?** Inner cube first, then outer, then the sides (`CELL_ORDER`). Reason: with one or two groups the two cubes are the easiest cells to read. Decided by Claude, pending review.
+- **More than 8 children?** Not allowed (a test checks it); nest a level deeper. Reason: one cell per child keeps it a tesseract. Decided by Claude, pending review.
+- **How do you go back?** A `← parent` button above the list, Escape, and the browser's Back button, all through the URL hash (`#/workflow`). Reason: one source of truth, and a CV reader can be sent straight to an area. Decided by Claude, pending review.
+- **Does one click open, or select first?** One click opens a cell that has children; leaves select. Reason: the select step had nothing left to show once cells open. Decided by Claude, pending review.
+- **The zoom?** 0.52 s, the old tesseract grows and fades out, the new grows in (reversed going back); the rotation carries over. Reason: reads as moving into the cell without a library or camera maths. Decided by Claude, pending review.
