@@ -3,6 +3,13 @@
 All notable changes to this project are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/).
 
+## [0.5.0] - 2026-11-28
+
+### Added
+
+- Skills page: languages, graphics and systems work, and tools, each with a line and
+  links to the projects that use them. Linked as **Skills** from the main page.
+
 ## [0.4.0] - 2026-11-28
 
 ### Added

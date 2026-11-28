@@ -71,3 +71,9 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **Ituzaingó Studio?** Its org profile README, whose wordmark is deliberately dim on black, so the preview is nearly blank. Reason: faithful to the studio's own look; the user can swap in a screenshot. Decided by Claude, pending review.
 - **Where does it show?** One preview at a time, in the canvas's upper left corner (sticky with the canvas), greyscale by CSS, the files themselves in colour. Reason: the lower corner falls below the fold before scrolling; greyscale keeps the page monochrome while the files stay reusable. Decided by Claude, pending review.
 - **How are they made?** `tools/capture-previews.sh`, kept in the repo, with a fresh, signed-out browser and the GitHub API without credentials. Reason: reproducible, and nothing signed-in can leak into a public image. Decided by Claude, pending review.
+
+## 2026-11-28 (skills page; decided by Claude, pending review)
+
+- **Where do skills come from?** The public repos only: GitHub's language stats, their `Cargo.toml`/`package.json`, and READMEs (e.g. nfsh's Vulkan renderer, psittacus's voices). No levels or years. Reason: every claim points at public work a CV reader can open; levels are the user's to state. Decided by Claude, pending review.
+- **Shape?** Three groups (Languages, Graphics and systems, Tools), each skill with one line and the projects that use it, in `site/skills.js`; tests tie each name to a project in `site/areas.js`. Reason: one place to edit, and a skill can't point at a project that was renamed or removed. Decided by Claude, pending review.
+- **How is it reached?** A plain `skills.html` page, linked as **Skills** under the handle on the main page; the handle links back. Reason: the brief puts skills outside the tesseract, on a normal page. Decided by Claude, pending review.

@@ -56,9 +56,21 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 - Labels keep apart by the widest label on the level (at least 84 px), so long project
   names don't overlap side by side.
 
+## Skills page
+
+- `site/skills.html`, linked as **Skills** under the handle on the main page; the handle
+  links back. One text column, no tesseract.
+- Data in `site/skills.js`: groups (Languages, Graphics and systems, Tools) of skills,
+  each with a line and `used`, the names of projects from `site/areas.js`. Each project
+  links like the All projects list (live page, else GitHub). Tests check every named
+  project exists and has a link. Drafted from the public repos' GitHub languages,
+  manifests and READMEs; the user edits it.
+
+![Skills page](img/skills-page.png)
+
 ## Not yet
 
-- Private projects, other pages, languages, analytics: see the later tasks.
+- Private projects, hobbies and contact pages, languages, analytics: see the later tasks.
   Society, Research, Workflow, AI and Security have no public projects listed yet.
 
 ## Previews
