@@ -27,3 +27,7 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **Licence?** MIT for the code; texts, screenshots and videos all rights reserved. Reason: user's choice.
 - **First session?** A live spinning tesseract deployed to `*.pages.dev`. Reason: user's choice.
 - **Repo visibility?** Public from the start. Reason: user's choice at project start.
+- **May autopilot deploy unattended?** Yes, to `*.pages.dev` only; a real domain waits for the user. Reason: user's choice when preparing for autopilot.
+- **Contact links?** None for now; ask the user later. Reason: user's answer ("Don't use them for now. Ask for later.").
+- **Hobbies?** Given later; the page waits as structure only. Reason: user's choice.
+- **Previews?** Autopilot captures public projects headlessly; private and desktop ones wait for the user. Reason: user's choice.
