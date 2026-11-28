@@ -4,6 +4,8 @@ The user's personal portfolio as a standalone website on their own domain, the l
 goes on their CV. Projects are shown as a rotating, recursive tesseract: AI is the inner
 cube, seven project areas are the other cells, and each cell opens into a tesseract of its own.
 
+Live: <https://portfolio-website-3e6.pages.dev/>
+
 Status: a spinning tesseract with the 8 areas (v0.1.0). Spec: [docs/BRIEF.md](docs/BRIEF.md);
 what it does: [docs/PRODUCT.md](docs/PRODUCT.md).
 

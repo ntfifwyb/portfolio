@@ -42,3 +42,7 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **Site title?** The handle `ntfifwyb` until the user picks a name to show. Reason: the repo is public and no real name was given for it. Decided by Claude, pending review.
 - **Area list now?** Yes, the 8 areas beside the tesseract (the full project list comes later). Reason: an accessible way to the same cells from day one. Decided by Claude, pending review.
 - **Release process?** `CHANGELOG.md` plus a `vX.Y.Z` git tag and GitHub Release per shipped change; no `package.json`, as the site has no build or dependencies. Reason: smallest process that gives versions. Decided by Claude, pending review.
+
+## 2026-11-28 (first deploy; decided by Claude, pending review)
+
+- **Classic Pages or Workers?** Classic Cloudflare Pages, project `portfolio-website` (`portfolio-website-3e6.pages.dev`). Reason: wrangler 4.169 now delegates `pages project create` to Workers and failed; the brief names Pages, so the project was created once with `--force`, and later `npx wrangler pages deploy` runs go straight to Pages. Decided by Claude, pending review.
