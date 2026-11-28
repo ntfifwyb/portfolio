@@ -8,12 +8,12 @@ import { HOBBIES } from '../site/hobbies.js';
 const read = (f) => readFileSync(new URL(`../site/${f}`, import.meta.url), 'utf8');
 
 test('the main page links to the hobbies page beside skills', () => {
-  assert.match(read('index.html'), /<a href="skills\.html">Skills<\/a> · <a href="hobbies\.html">Hobbies<\/a>/);
+  assert.match(read('index.html'), /<a href="skills\.html" data-i18n>Skills<\/a> · <a href="hobbies\.html" data-i18n>Hobbies<\/a>/);
 });
 
 test('the hobbies page has its empty state, links home and loads its module', () => {
   const html = read('hobbies.html');
-  assert.match(html, /<p class="empty">Nothing here yet\.<\/p>/);
+  assert.match(html, /<p class="empty" data-i18n>Nothing here yet\.<\/p>/);
   assert.match(html, /<h1><a href="\.\/">ntfifwyb<\/a><\/h1>/);
   assert.match(html, /<script type="module" src="hobbies-page\.js"><\/script>/);
 });

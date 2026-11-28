@@ -32,5 +32,5 @@ test('skill names are unique', () => {
 
 test('the main page links to the skills page', () => {
   const html = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
-  assert.match(html, /<a href="skills\.html">Skills<\/a>/);
+  assert.match(html, /<a href="skills\.html" data-i18n>Skills<\/a>/);
 });
