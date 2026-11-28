@@ -94,6 +94,7 @@ body.page dl { margin: 0; }
 body.page dt { margin-top: 0.8rem; font-weight: 600; }
 body.page dd { margin: 0.15rem 0 0; font-size: 0.9rem; line-height: 1.4; }
 body.page dd small { display: block; color: var(--dim); font-size: 0.8rem; }
+body.page .empty { margin: 0; color: var(--dim); }
 
 @media (max-width: 40rem) {
   main { grid-template-columns: 1fr; }

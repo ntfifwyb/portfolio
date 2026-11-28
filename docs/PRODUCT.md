@@ -68,9 +68,18 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 
 ![Skills page](img/skills-page.png)
 
+## Hobbies page
+
+- `site/hobbies.html`, linked as **Hobbies** beside Skills on the main page; same shape
+  as the Skills page. Data in `site/hobbies.js` (`HOBBIES`: name, line, optional https
+  `links`), empty until the user fills it in; until then the page says "Nothing here
+  yet." (in the HTML, so it shows without JavaScript).
+
+![Hobbies page](img/hobbies-page.png)
+
 ## Not yet
 
-- Private projects, hobbies and contact pages, languages, analytics: see the later tasks.
+- Private projects, hobby entries, a contact page, languages, analytics: see the later tasks.
   Society, Research, Workflow, AI and Security have no public projects listed yet.
 
 ## Previews
