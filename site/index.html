@@ -14,11 +14,15 @@
     <p>Projects as a tesseract. Drag to turn it through four dimensions; click a cell to open it.</p>
   </header>
   <main>
-    <canvas id="tesseract" aria-label="A rotating tesseract; each of its eight cells is a project area. The same areas are listed beside it."></canvas>
+    <canvas id="tesseract" aria-label="A rotating tesseract; each of its eight cells is a project area. The same areas, and every project, are listed beside it."></canvas>
     <nav aria-label="Project areas">
       <button type="button" id="back" hidden></button>
       <ol id="areas"></ol>
       <p id="caption" aria-live="polite"></p>
+      <section aria-labelledby="all-title">
+        <h2 id="all-title">All projects</h2>
+        <div id="all"></div>
+      </section>
     </nav>
   </main>
   <footer>Code MIT · texts and images all rights reserved</footer>

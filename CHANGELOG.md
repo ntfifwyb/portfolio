@@ -3,6 +3,20 @@
 All notable changes to this project are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/).
 
+## [0.3.0] - 2026-11-28
+
+### Added
+
+- Projects: the groups now open into their public projects (Anki decks and add-ons,
+  browser courses, engines, tools, the game studio), 19 in all.
+- A plain list of every project beside the tesseract, under its area and group, each
+  with a one-line description and a link to its page or code.
+- Selecting a project in the tesseract shows its line with an `open ↗` link.
+
+### Changed
+
+- The tesseract stays in view while the list beside it scrolls.
+
 ## [0.2.0] - 2026-11-28
 
 ### Added

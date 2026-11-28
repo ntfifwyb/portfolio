@@ -5,14 +5,17 @@ import {
   spreadLabels,
 } from './tesseract.js';
 import { ROOT } from './areas.js';
-import { cellsOf, canOpen, trail, hashFromPath, pathFromHash } from './tree.js';
+import {
+  cellsOf, canOpen, trail, hashFromPath, pathFromHash, projects, linkOf, github,
+} from './tree.js';
 
 const X = 0, Y = 1, Z = 2, W = 3;
 const SPIN = { xw: 0.11, yz: 0.05, xy: 0.02 }; // radians per second
 const DRAG = 0.008; // radians per pixel
 const IDLE_RESUME_MS = 6000; // auto-spin resumes after this long untouched
 const HOVER_RADIUS = 44; // px
-const LABEL_BOX = { w: 84, h: 18 }; // px, room each label keeps clear
+const LABEL_BOX = { w: 84, h: 18 }; // px, least room each label keeps clear
+const FONT = '13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const ZOOM_MS = 520; // a cell opening or closing: half zooming out, half zooming in
 
 const canvas = document.getElementById('tesseract');
@@ -22,6 +25,7 @@ const caption = document.getElementById('caption');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const back = document.getElementById('back');
+const all = document.getElementById('all');
 
 let path = pathFromHash(ROOT, location.hash); // names from the root to the open node
 let childOfCell = []; // per cell index, the open node's child there (or undefined)
@@ -33,6 +37,50 @@ let selected = -1;
 let lastTouch = -Infinity;
 let drag = null;
 let anchors = [];
+
+// The caption: a node's line, and a link out when it is a project with one.
+function describe(node) {
+  if (!node) return caption.replaceChildren();
+  caption.replaceChildren(`${node.name}: ${node.blurb}`);
+  const href = linkOf(node);
+  if (href) caption.append(' ', link(href, 'open ↗'));
+}
+
+function link(href, text) {
+  const a = document.createElement('a');
+  a.href = href;
+  a.textContent = text;
+  a.rel = 'noopener';
+  return a;
+}
+
+// The plain list of every project, under its area and group: the way to skim it all
+// without the 4D view.
+function listAll() {
+  let section = '';
+  let ul;
+  for (const p of projects(ROOT)) {
+    if (p.path.join(' / ') !== section) {
+      section = p.path.join(' / ');
+      const h3 = document.createElement('h3');
+      h3.textContent = section;
+      ul = document.createElement('ul');
+      all.append(h3, ul);
+    }
+    const li = document.createElement('li');
+    const href = linkOf(p);
+    li.append(href ? link(href, p.name) : p.name);
+    const blurb = document.createElement('span');
+    blurb.textContent = p.blurb;
+    li.append(blurb);
+    if (p.site && p.repo) {
+      const code = document.createElement('small');
+      code.append(link(github(p.repo), 'code'));
+      li.append(code);
+    }
+    ul.append(li);
+  }
+}
 
 // Show the node at the end of `path`: its children in the cells and in the list beside
 // the canvas (the plain, accessible way to the same cells).
@@ -47,7 +95,7 @@ function show() {
   const parent = nodes.at(-2);
   back.hidden = !parent;
   back.textContent = parent ? `← ${parent.name}` : '';
-  caption.textContent = parent ? `${node.name}: ${node.blurb}` : '';
+  describe(parent ? node : null);
 
   list.replaceChildren();
   for (const kid of node.children ?? []) { // in the tree's order, not the cells'
@@ -55,7 +103,7 @@ function show() {
     const li = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = canOpen(kid) ? `${kid.name} ›` : kid.name;
+    button.textContent = labelOf(kid);
     button.dataset.cell = String(i);
     if (!canOpen(kid)) button.setAttribute('aria-pressed', 'false');
     button.addEventListener('pointerenter', () => (hovered = i));
@@ -83,7 +131,7 @@ function select(i) {
   selected = i === selected ? -1 : i;
   const kid = childOfCell[selected];
   const node = trail(ROOT, path).at(-1);
-  caption.textContent = kid ? `${kid.name}: ${kid.blurb}` : path.length ? `${node.name}: ${node.blurb}` : '';
+  describe(kid ?? (path.length ? node : null));
   list.querySelectorAll('button[aria-pressed]').forEach((b) =>
     b.setAttribute('aria-pressed', String(Number(b.dataset.cell) === selected)));
 }
@@ -152,6 +200,8 @@ canvas.addEventListener('pointerup', (e) => {
 canvas.addEventListener('pointercancel', () => (drag = null));
 canvas.addEventListener('pointerleave', () => { if (!drag) hovered = -1; });
 
+const labelOf = (kid) => (canOpen(kid) ? `${kid.name} ›` : kid.name); // › marks a cell that opens
+
 function grey(w, emphasis) {
   // Nearer in w (the outer cube's side) is brighter: a depth cue in greys only.
   const t = Math.min(1, Math.max(0, (w + 1.4) / 2.8));
@@ -193,7 +243,10 @@ function draw(now) {
   // can't be hovered or clicked and don't push other labels around.
   const filled = CELLS.flatMap((c, i) => (childOfCell[i] ? [i] : []));
   const raw = filled.map((i) => toScreen(project(apply(rotation, CELLS[i].anchor))));
-  const spread = spreadLabels(raw, LABEL_BOX.w, LABEL_BOX.h);
+  ctx.font = FONT;
+  // Long project names need wider boxes, or side-by-side labels would overlap.
+  const boxW = Math.max(LABEL_BOX.w, ...filled.map((i) => ctx.measureText(labelOf(childOfCell[i])).width + 10));
+  const spread = spreadLabels(raw, boxW, LABEL_BOX.h);
   anchors = CELLS.map(() => [Infinity, Infinity, 0]);
   filled.forEach((i, n) => (anchors[i] = [spread[n][0], spread[n][1], raw[n][2]]));
 
@@ -222,7 +275,6 @@ function draw(now) {
     ctx.stroke();
   }
 
-  ctx.font = '13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.strokeStyle = '#000';
@@ -230,7 +282,7 @@ function draw(now) {
   anchors.forEach(([x, y, w], i) => {
     const kid = childOfCell[i];
     if (!kid) return;
-    const label = canOpen(kid) ? `${kid.name} ›` : kid.name; // › marks a cell that opens
+    const label = labelOf(kid);
     ctx.strokeText(label, x, y); // black halo keeps text readable over edges
     ctx.fillStyle = i === focus ? '#fff' : grey(w, focus < 0 ? 0 : -1);
     ctx.fillText(label, x, y);
@@ -255,5 +307,6 @@ function frame(now) {
 
 addEventListener('resize', resize);
 resize();
+listAll();
 show();
 requestAnimationFrame(frame);

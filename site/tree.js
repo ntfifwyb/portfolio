@@ -51,3 +51,21 @@ export function pathFromHash(root, hash) {
   }
   return path;
 }
+
+// Where a project's name links to: its live page, else its GitHub page, else nowhere.
+export const github = (repo) => (repo ? `https://github.com/${repo}` : undefined);
+export const linkOf = (node) => node.site ?? github(node.repo);
+
+// Every project (a leaf below a group), in the tree's order, with the names of the
+// nodes above it: the plain list beside the tesseract.
+export function projects(root) {
+  const out = [];
+  const walk = (node, above) => {
+    for (const kid of node.children ?? []) {
+      if (canOpen(kid)) walk(kid, [...above, kid.name]);
+      else if (above.length >= 2) out.push({ ...kid, path: above });
+    }
+  };
+  walk(root, []);
+  return out;
+}
