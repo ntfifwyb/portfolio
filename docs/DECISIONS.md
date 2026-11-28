@@ -56,3 +56,11 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **How do you go back?** A `← parent` button above the list, Escape, and the browser's Back button, all through the URL hash (`#/workflow`). Reason: one source of truth, and a CV reader can be sent straight to an area. Decided by Claude, pending review.
 - **Does one click open, or select first?** One click opens a cell that has children; leaves select. Reason: the select step had nothing left to show once cells open. Decided by Claude, pending review.
 - **The zoom?** 0.52 s, the old tesseract grows and fades out, the new grows in (reversed going back); the rotation carries over. Reason: reads as moving into the cell without a library or camera maths. Decided by Claude, pending review.
+
+## 2026-11-28 (projects and the full list; decided by Claude, pending review)
+
+- **Which projects go in?** Only public repos (and pages) under the user's accounts that the GitHub profile README links to or that are public in its orgs: 19, lines taken from their public descriptions. Private projects wait for the user's go-ahead on what to show (names, lines, previews). Reason: the repo is public and CLAUDE.md forbids private details. Decided by Claude, pending review.
+- **Where do they sit?** As in the profile README's groups: Anki (decks and add-ons), Pedagogy (instructional-pages courses, freeCodeCamp), Tools (screen-lighting-control, project-backlog, this site), Optimization (nfsh, swjkja, inpdcmprssr), Games (Ituzaingó Studio). Reason: the README is the user's own grouping. Decided by Claude, pending review.
+- **What is a project in the data?** A leaf below a group, with optional `repo` and `site`; the list is computed from the tree (`projects()` in `site/tree.js`), so there is still one data file. Reason: the brief's one hand-edited file. Decided by Claude, pending review.
+- **Where does the full list go?** Under the level list in the same column, always showing every project, grouped `Area / Group`. Reason: CV readers skim it without touching the 4D view; one column keeps phones simple. Decided by Claude, pending review.
+- **What does a link point to?** The live page when there is one (the courses), else the GitHub page; both shown when both exist. Reason: a reader wants the thing itself first. Decided by Claude, pending review.

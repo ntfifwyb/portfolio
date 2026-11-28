@@ -5,8 +5,11 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 ## Layout
 
 - Static site in `site/` (HTML, CSS, ES modules; no build step), served by Cloudflare Pages.
-- Header (handle and a one-line hint), the tesseract canvas, the area list beside it
-  (below it on screens narrower than 40rem), and a licence line.
+- Header (handle and a one-line hint), the tesseract canvas (sticky, one viewport high),
+  the list column beside it (below it on screens narrower than 40rem), and a licence line.
+- The list column: the open node's children, its caption, then **All projects**: every
+  project under an `Area / Group` heading, in the tree's order, its name linking to its
+  live page (else its GitHub page), its line below, and a `code` link when it has both.
 
 ## The tesseract
 
@@ -15,7 +18,9 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
   4D → 3D (viewer at w = 3) then 3D → 2D (viewer at z = 4).
 - Cells: `-w` inner cube, `+w` outer cube, `±x`, `±y`, `±z` the six side cells. Areas are
   mapped to cells in `site/areas.js`.
-- Recursive: `site/areas.js` is a tree (8 areas, then their groups; projects later).
+- Recursive: `site/areas.js` is a tree (8 areas, then their groups, then projects).
+  A project is a leaf below a group, with `name`, `blurb`, and optional `repo` (path
+  on GitHub) and `site` (live page). Only public projects are in it for now.
   Each node holds at most 8 children; those without an explicit `cell` fill the free
   cells inner cube first, then outer, then sides (`CELL_ORDER` in `site/tree.js`).
   Empty cells are drawn but have no label and can't be hovered or clicked.
@@ -42,12 +47,15 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 - The list shows the open node's children in the tree's order and does the same with
   mouse, keyboard focus and click (leaves get `aria-pressed`); focus moves to the
   back button (or the first item) after a level change made from the list. The caption
-  is an `aria-live` region showing the open node's line.
+  is an `aria-live` region showing the open node's line, or the selected leaf's; a
+  selected project with a link gets `open ↗`.
+- Labels keep apart by the widest label on the level (at least 84 px), so long project
+  names don't overlap side by side.
 
 ## Not yet
 
-- Projects inside the groups, previews, other pages, languages,
-  analytics: see the later tasks.
+- Private projects, previews, other pages, languages, analytics: see the later tasks.
+  Society, Research, Workflow, AI and Security have no public projects listed yet.
 
 ## Deploy
 

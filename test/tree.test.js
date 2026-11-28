@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { CELLS } from '../site/tesseract.js';
 import { ROOT } from '../site/areas.js';
 import {
-  CELL_ORDER, slug, cellsOf, canOpen, trail, hashFromPath, pathFromHash,
+  CELL_ORDER, slug, cellsOf, canOpen, trail, hashFromPath, pathFromHash, projects, linkOf,
 } from '../site/tree.js';
 
 const walk = (node, f) => { f(node); (node.children ?? []).forEach((c) => walk(c, f)); };
@@ -54,11 +54,52 @@ test('pathFromHash stops at unknown parts and at cells that cannot open', () => 
   assert.deepEqual(pathFromHash(ROOT, '#/learning/nope'), ['Learning']);
   assert.deepEqual(pathFromHash(ROOT, '#/nope/learning'), []);
   assert.deepEqual(pathFromHash(ROOT, '#/security'), []); // a leaf, nothing to open
-  assert.deepEqual(pathFromHash(ROOT, '#/learning/anki'), ['Learning']);
+  assert.deepEqual(pathFromHash(ROOT, '#/research/ml'), ['Research']); // a group with no projects yet
 });
 
 test('trail lists the nodes from the root down', () => {
   assert.deepEqual(trail(ROOT, ['Research']).map((n) => n.name), ['All areas', 'Research']);
   assert.ok(canOpen(trail(ROOT, ['Research']).at(-1)));
   assert.ok(!canOpen({ name: 'leaf' }));
+});
+
+test('projects lists the leaves below groups, with the names above them', () => {
+  const root = {
+    name: 'root',
+    children: [
+      { name: 'A', blurb: 'an area leaf' },
+      {
+        name: 'B',
+        children: [
+          { name: 'G', children: [{ name: 'p1', repo: 'o/p1' }, { name: 'p2' }] },
+          { name: 'H', blurb: 'a group leaf' },
+        ],
+      },
+    ],
+  };
+  assert.deepEqual(projects(root).map((p) => [p.path.join('/'), p.name]), [['B/G', 'p1'], ['B/G', 'p2']]);
+});
+
+test('linkOf prefers the live page, then the repo, else none', () => {
+  assert.equal(linkOf({ site: 'https://x.example/', repo: 'o/r' }), 'https://x.example/');
+  assert.equal(linkOf({ repo: 'o/r' }), 'https://github.com/o/r');
+  assert.equal(linkOf({ name: 'private' }), undefined);
+});
+
+test('every project in the data has a line and a safe https link', () => {
+  const all = projects(ROOT);
+  assert.ok(all.length >= 19, `${all.length} projects`);
+  for (const p of all) {
+    assert.ok(p.blurb, p.name);
+    assert.equal(p.path.length, 2, p.name);
+    const href = linkOf(p);
+    if (href) assert.match(href, /^https:\/\//, p.name);
+    if (p.repo) assert.match(p.repo, /^[\w.-]+(\/[\w.-]+)?$/, p.name);
+  }
+});
+
+test('groups with projects open; a hash can reach a group', () => {
+  assert.deepEqual(pathFromHash(ROOT, '#/learning/anki'), ['Learning', 'Anki']);
+  assert.deepEqual(pathFromHash(ROOT, '#/learning/anki/ink'), ['Learning', 'Anki']); // a project is a leaf
+  assert.deepEqual(pathFromHash(ROOT, '#/workflow/backlog'), ['Workflow']); // no projects yet
 });

@@ -1,7 +1,10 @@
-// The tesseract's tree: 8 top areas, each opening into a tesseract of its groups
-// (projects come later). Hand-edited. `cell` is a cell id from tesseract.js
-// (-w the inner cube, +w the outer cube); children without one take the free cells
-// in CELL_ORDER (tree.js). A node holds at most 8 children: nest deeper for more.
+// The tesseract's tree: 8 top areas, each opening into a tesseract of its groups,
+// and groups into their projects. Hand-edited; the one data file for the tesseract and
+// the project list. `cell` is a cell id from tesseract.js (-w the inner cube, +w the
+// outer cube); children without one take the free cells in CELL_ORDER (tree.js).
+// A node holds at most 8 children: nest deeper for more.
+// A project (a leaf below a group) may have `repo` (its path on GitHub) and `site`
+// (its live page). Public projects only for now: no private names or details here.
 
 export const AREAS = [
   { cell: '-w', name: 'AI', blurb: 'The core: AI runs through every other area.' },
@@ -17,20 +20,61 @@ export const AREAS = [
   {
     cell: '-x', name: 'Learning', blurb: 'Anki and pedagogy.',
     children: [
-      { name: 'Anki', blurb: 'Spaced-repetition decks and tools.' },
-      { name: 'Pedagogy', blurb: 'How to teach and learn.' },
+      {
+        name: 'Anki', blurb: 'Spaced-repetition decks and tools.',
+        children: [
+          { name: 'anki-setup', blurb: 'The hub: my decks, add-ons and a guide to good flashcards.', repo: 'prsnlanki/anki-setup' },
+          { name: 'ink', blurb: 'Add-on: one minimal monochrome-and-amber look for all of Anki.', repo: 'prsnlanki/ink' },
+          { name: 'psittacus', blurb: 'Add-on: modern neural voices instead of Anki\'s text-to-speech.', repo: 'prsnlanki/psittacus' },
+          { name: 'mathematics', blurb: 'Deck: multiplication tables 2–20, typed and timed.', repo: 'prsnlanki/mathematics' },
+          { name: 'english', blurb: 'Deck: English, with audio.', repo: 'prsnlanki/english' },
+          { name: 'español', blurb: 'Deck: Spanish, with audio.', repo: 'prsnlanki/espanol' },
+          { name: 'deutsch', blurb: 'Deck: German, with audio.', repo: 'prsnlanki/deutsch' },
+          { name: 'esperanto', blurb: 'Deck: Esperanto, with audio.', repo: 'prsnlanki/esperanto' },
+        ],
+      },
+      {
+        name: 'Pedagogy', blurb: 'How to teach and learn.',
+        children: [
+          { name: 'higher-dimensions', blurb: 'Browser course: 4D first, with projections, slices and nets beside the math.', repo: 'instructional-pages/higher-dimensions', site: 'https://instructional-pages.github.io/higher-dimensions/' },
+          { name: 'quantum-zeno-effect', blurb: 'Browser course: a Bloch-sphere simulation of measurement freezing a state.', repo: 'instructional-pages/quantum-zeno-effect', site: 'https://instructional-pages.github.io/quantum-zeno-effect/' },
+          { name: 'panthera-tigris', blurb: 'Browser course: an in-depth, interactive look at the tiger.', repo: 'instructional-pages/panthera-tigris', site: 'https://instructional-pages.github.io/panthera-tigris/' },
+          { name: 'freeCodeCamp', blurb: 'The 139 projects of my freeCodeCamp full-stack path.', repo: 'ntfifwyb/freeCodeCamp' },
+        ],
+      },
     ],
   },
   {
     cell: '+x', name: 'Building', blurb: 'Tools and optimization.',
     children: [
-      { name: 'Tools', blurb: 'Small programs that do one job.' },
-      { name: 'Optimization', blurb: 'Making things faster and smaller.' },
+      {
+        name: 'Tools', blurb: 'Small programs that do one job.',
+        children: [
+          { name: 'screen-lighting-control', blurb: 'A tiny Windows dimmer with colour temperature.', repo: 'verticillum/screen-lighting-control' },
+          { name: 'project-backlog', blurb: 'Projects not started yet, one brief each.', repo: 'ntfifwyb/project-backlog' },
+          { name: 'portfolio-website', blurb: 'This site: a hand-written 4D tesseract.', repo: 'ntfifwyb/portfolio-website' },
+        ],
+      },
+      {
+        name: 'Optimization', blurb: 'Making things faster and smaller.',
+        children: [
+          { name: 'nfsh', blurb: 'A new, much faster engine for Need for Speed: Heat, in Rust.', repo: 'cmprssd/nfsh' },
+          { name: 'swjkja', blurb: 'A faster Rust engine for Jedi Academy, from its released source.', repo: 'cmprssd/swjkja' },
+          { name: 'inpdcmprssr', blurb: 'In-place decompressor: needs no room for both archive and files.', repo: 'cmprssd/inpdcmprssr' },
+        ],
+      },
     ],
   },
   {
     cell: '-y', name: 'Play', blurb: 'Games.',
-    children: [{ name: 'Games', blurb: 'Games I made.' }],
+    children: [
+      {
+        name: 'Games', blurb: 'Games I made.',
+        children: [
+          { name: 'Ituzaingó Studio', blurb: 'My game studio.', repo: 'ituzaingostudio' },
+        ],
+      },
+    ],
   },
   {
     cell: '+y', name: 'Society', blurb: 'Entrepreneurship and bureaucracy.',

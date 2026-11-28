@@ -28,8 +28,10 @@ main {
 
 #tesseract {
   width: 100%;
-  height: 100%;
+  height: 100vh; /* stays in view while the project list beside it scrolls */
   min-height: 60vh;
+  position: sticky;
+  top: 0;
   display: block;
   touch-action: none;
   cursor: grab;
@@ -51,8 +53,18 @@ nav button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
 #back[hidden] { display: none; }
 #caption { color: var(--fg); font-size: 0.9rem; line-height: 1.4; min-height: 3em; }
 
+nav section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+nav h2 { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+nav h3 { margin: 0.9rem 0 0.3rem; font-size: 0.8rem; font-weight: 400; color: var(--dim); }
+#all ul { list-style: none; margin: 0; padding: 0; }
+#all li { margin: 0 0 0.45rem; font-size: 0.85rem; line-height: 1.35; }
+#all li span, #all li small { display: block; color: var(--dim); }
+a { color: var(--fg); text-underline-offset: 0.2em; text-decoration-color: var(--dim); }
+a:hover, a:focus-visible { color: #fff; text-decoration-color: #fff; }
+
 @media (max-width: 40rem) {
   main { grid-template-columns: 1fr; }
+  #tesseract { position: static; height: 70vh; }
   nav { border-left: 0; border-top: 1px solid var(--line); }
   nav ol { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
   nav button { width: auto; }
