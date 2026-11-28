@@ -31,3 +31,14 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **Contact links?** None for now; ask the user later. Reason: user's answer ("Don't use them for now. Ask for later.").
 - **Hobbies?** Given later; the page waits as structure only. Reason: user's choice.
 - **Previews?** Autopilot captures public projects headlessly; private and desktop ones wait for the user. Reason: user's choice.
+
+## 2026-11-28 (first build; decided by Claude, pending review)
+
+- **Which area is the outer cube?** Workflow. Reason: the outer cube wraps the others, as the workflow wraps how every project gets built. Decided by Claude, pending review.
+- **Which side cells hold which areas?** -x Learning, +x Building, -y Play, +y Society, -z Research, +z Security. Reason: no meaning in the order yet; it's one line each in `site/areas.js`. Decided by Claude, pending review.
+- **What does dragging do?** Horizontal turns the xw plane (cells pass between inside and outside, the 4D part); vertical tilts yz. Reason: one gesture shows the fourth dimension, the other a familiar 3D tilt. Decided by Claude, pending review.
+- **Does the auto-spin come back after a drag?** Yes, 6 s after the last touch; never under reduced motion. Reason: the brief says "until touched"; resuming keeps the page alive for the next visitor action. Decided by Claude, pending review.
+- **What does clicking a cell do before recursive zoom exists?** Selects it and shows the area's one-line description. Reason: recursive zoom is its own later task. Decided by Claude, pending review.
+- **Site title?** The handle `ntfifwyb` until the user picks a name to show. Reason: the repo is public and no real name was given for it. Decided by Claude, pending review.
+- **Area list now?** Yes, the 8 areas beside the tesseract (the full project list comes later). Reason: an accessible way to the same cells from day one. Decided by Claude, pending review.
+- **Release process?** `CHANGELOG.md` plus a `vX.Y.Z` git tag and GitHub Release per shipped change; no `package.json`, as the site has no build or dependencies. Reason: smallest process that gives versions. Decided by Claude, pending review.

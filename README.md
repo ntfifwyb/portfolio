@@ -4,4 +4,15 @@ The user's personal portfolio as a standalone website on their own domain, the l
 goes on their CV. Projects are shown as a rotating, recursive tesseract: AI is the inner
 cube, seven project areas are the other cells, and each cell opens into a tesseract of its own.
 
-Status: not built yet; see [docs/BRIEF.md](docs/BRIEF.md).
+Status: a spinning tesseract with the 8 areas (v0.1.0). Spec: [docs/BRIEF.md](docs/BRIEF.md);
+what it does: [docs/PRODUCT.md](docs/PRODUCT.md).
+
+## Run
+
+```sh
+python3 -m http.server -d site 8000   # then open http://localhost:8000
+./.local-ci                            # syntax check and unit tests (node --test)
+npx wrangler pages deploy              # deploy site/ to Cloudflare Pages
+```
+
+Code is MIT ([LICENSE](LICENSE)); texts, screenshots and videos are all rights reserved.
