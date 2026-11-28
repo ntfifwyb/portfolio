@@ -3,6 +3,15 @@
 All notable changes to this project are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/).
 
+## [0.4.0] - 2026-11-28
+
+### Added
+
+- Previews: hovering, focusing or selecting a project, in the tesseract or in the list,
+  shows a greyscale screenshot of it in the canvas's upper left corner. All 19 public
+  projects have one: the live page for the courses, the README for the rest.
+- `tools/capture-previews.sh` makes them again (headless Chromium, no sign-in).
+
 ## [0.3.0] - 2026-11-28
 
 ### Added

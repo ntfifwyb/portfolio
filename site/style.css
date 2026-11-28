@@ -26,16 +26,36 @@ main {
   min-height: 0;
 }
 
+.stage {
+  position: sticky; /* stays in view while the project list beside it scrolls */
+  top: 0;
+  height: 100vh;
+  min-height: 60vh;
+}
+
 #tesseract {
   width: 100%;
-  height: 100vh; /* stays in view while the project list beside it scrolls */
-  min-height: 60vh;
-  position: sticky;
-  top: 0;
+  height: 100%;
   display: block;
   touch-action: none;
   cursor: grab;
 }
+
+/* A project's screenshot, over the canvas's upper left corner while it is hovered,
+   focused or selected. Greyscale, to stay in the site's monochrome. */
+#preview {
+  position: absolute;
+  left: 1.5rem;
+  top: 1rem;
+  width: min(20rem, 45%);
+  margin: 0;
+  pointer-events: none;
+  background: #000;
+  border: 1px solid var(--line);
+}
+#preview[hidden] { display: none; }
+#preview img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; filter: grayscale(1); }
+#preview figcaption { padding: 0.3rem 0.5rem; font-size: 0.75rem; color: var(--dim); }
 
 nav { padding: 1rem 1.5rem; border-left: 1px solid var(--line); }
 nav ol { list-style: none; margin: 0; padding: 0; }
@@ -64,7 +84,7 @@ a:hover, a:focus-visible { color: #fff; text-decoration-color: #fff; }
 
 @media (max-width: 40rem) {
   main { grid-template-columns: 1fr; }
-  #tesseract { position: static; height: 70vh; }
+  .stage { position: relative; height: 70vh; }
   nav { border-left: 0; border-top: 1px solid var(--line); }
   nav ol { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
   nav button { width: auto; }
