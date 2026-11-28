@@ -77,3 +77,9 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **Where do skills come from?** The public repos only: GitHub's language stats, their `Cargo.toml`/`package.json`, and READMEs (e.g. nfsh's Vulkan renderer, psittacus's voices). No levels or years. Reason: every claim points at public work a CV reader can open; levels are the user's to state. Decided by Claude, pending review.
 - **Shape?** Three groups (Languages, Graphics and systems, Tools), each skill with one line and the projects that use it, in `site/skills.js`; tests tie each name to a project in `site/areas.js`. Reason: one place to edit, and a skill can't point at a project that was renamed or removed. Decided by Claude, pending review.
 - **How is it reached?** A plain `skills.html` page, linked as **Skills** under the handle on the main page; the handle links back. Reason: the brief puts skills outside the tesseract, on a normal page. Decided by Claude, pending review.
+
+## 2026-11-28 (hobbies page; decided by Claude, pending review)
+
+- **What goes on it now?** Nothing invented: an empty `HOBBIES` list and the text "Nothing here yet.", kept in the HTML so it shows without JavaScript. Reason: hobbies are the user's to give. Decided by Claude, pending review.
+- **Linked before it has content?** Yes, as **Hobbies** beside Skills, per the task. The user can drop the link in `site/index.html` if an empty page shouldn't be public yet. Decided by Claude, pending review.
+- **Shape?** As the Skills page, one flat list: name, line, optional https links. Reason: one pattern for the plain pages; groups can come if the list grows. Decided by Claude, pending review.

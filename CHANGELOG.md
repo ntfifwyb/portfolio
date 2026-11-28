@@ -3,6 +3,13 @@
 All notable changes to this project are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/).
 
+## [0.6.0] - 2026-11-28
+
+### Added
+
+- Hobbies page, structure only: linked as **Hobbies** beside Skills on the main page,
+  showing "Nothing here yet." until `site/hobbies.js` has entries.
+
 ## [0.5.0] - 2026-11-28
 
 ### Added
