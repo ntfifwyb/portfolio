@@ -4,7 +4,8 @@
 // outer cube); children without one take the free cells in CELL_ORDER (tree.js).
 // A node holds at most 8 children: nest deeper for more.
 // A project (a leaf below a group) may have `repo` (its path on GitHub) and `site`
-// (its live page). Public projects only for now: no private names or details here.
+// (its live page), and `preview` (a screenshot in site/previews/, made by
+// tools/capture-previews.sh). Public projects only for now: no private names or details here.
 
 export const AREAS = [
   { cell: '-w', name: 'AI', blurb: 'The core: AI runs through every other area.' },
@@ -23,23 +24,23 @@ export const AREAS = [
       {
         name: 'Anki', blurb: 'Spaced-repetition decks and tools.',
         children: [
-          { name: 'anki-setup', blurb: 'The hub: my decks, add-ons and a guide to good flashcards.', repo: 'prsnlanki/anki-setup' },
-          { name: 'ink', blurb: 'Add-on: one minimal monochrome-and-amber look for all of Anki.', repo: 'prsnlanki/ink' },
-          { name: 'psittacus', blurb: 'Add-on: modern neural voices instead of Anki\'s text-to-speech.', repo: 'prsnlanki/psittacus' },
-          { name: 'mathematics', blurb: 'Deck: multiplication tables 2–20, typed and timed.', repo: 'prsnlanki/mathematics' },
-          { name: 'english', blurb: 'Deck: English, with audio.', repo: 'prsnlanki/english' },
-          { name: 'español', blurb: 'Deck: Spanish, with audio.', repo: 'prsnlanki/espanol' },
-          { name: 'deutsch', blurb: 'Deck: German, with audio.', repo: 'prsnlanki/deutsch' },
-          { name: 'esperanto', blurb: 'Deck: Esperanto, with audio.', repo: 'prsnlanki/esperanto' },
+          { name: 'anki-setup', blurb: 'The hub: my decks, add-ons and a guide to good flashcards.', repo: 'prsnlanki/anki-setup', preview: 'previews/anki-setup.webp' },
+          { name: 'ink', blurb: 'Add-on: one minimal monochrome-and-amber look for all of Anki.', repo: 'prsnlanki/ink', preview: 'previews/ink.webp' },
+          { name: 'psittacus', blurb: 'Add-on: modern neural voices instead of Anki\'s text-to-speech.', repo: 'prsnlanki/psittacus', preview: 'previews/psittacus.webp' },
+          { name: 'mathematics', blurb: 'Deck: multiplication tables 2–20, typed and timed.', repo: 'prsnlanki/mathematics', preview: 'previews/mathematics.webp' },
+          { name: 'english', blurb: 'Deck: English, with audio.', repo: 'prsnlanki/english', preview: 'previews/english.webp' },
+          { name: 'español', blurb: 'Deck: Spanish, with audio.', repo: 'prsnlanki/espanol', preview: 'previews/espanol.webp' },
+          { name: 'deutsch', blurb: 'Deck: German, with audio.', repo: 'prsnlanki/deutsch', preview: 'previews/deutsch.webp' },
+          { name: 'esperanto', blurb: 'Deck: Esperanto, with audio.', repo: 'prsnlanki/esperanto', preview: 'previews/esperanto.webp' },
         ],
       },
       {
         name: 'Pedagogy', blurb: 'How to teach and learn.',
         children: [
-          { name: 'higher-dimensions', blurb: 'Browser course: 4D first, with projections, slices and nets beside the math.', repo: 'instructional-pages/higher-dimensions', site: 'https://instructional-pages.github.io/higher-dimensions/' },
-          { name: 'quantum-zeno-effect', blurb: 'Browser course: a Bloch-sphere simulation of measurement freezing a state.', repo: 'instructional-pages/quantum-zeno-effect', site: 'https://instructional-pages.github.io/quantum-zeno-effect/' },
-          { name: 'panthera-tigris', blurb: 'Browser course: an in-depth, interactive look at the tiger.', repo: 'instructional-pages/panthera-tigris', site: 'https://instructional-pages.github.io/panthera-tigris/' },
-          { name: 'freeCodeCamp', blurb: 'The 139 projects of my freeCodeCamp full-stack path.', repo: 'ntfifwyb/freeCodeCamp' },
+          { name: 'higher-dimensions', blurb: 'Browser course: 4D first, with projections, slices and nets beside the math.', repo: 'instructional-pages/higher-dimensions', site: 'https://instructional-pages.github.io/higher-dimensions/', preview: 'previews/higher-dimensions.webp' },
+          { name: 'quantum-zeno-effect', blurb: 'Browser course: a Bloch-sphere simulation of measurement freezing a state.', repo: 'instructional-pages/quantum-zeno-effect', site: 'https://instructional-pages.github.io/quantum-zeno-effect/', preview: 'previews/quantum-zeno-effect.webp' },
+          { name: 'panthera-tigris', blurb: 'Browser course: an in-depth, interactive look at the tiger.', repo: 'instructional-pages/panthera-tigris', site: 'https://instructional-pages.github.io/panthera-tigris/', preview: 'previews/panthera-tigris.webp' },
+          { name: 'freeCodeCamp', blurb: 'The 139 projects of my freeCodeCamp full-stack path.', repo: 'ntfifwyb/freeCodeCamp', preview: 'previews/freecodecamp.webp' },
         ],
       },
     ],
@@ -50,17 +51,17 @@ export const AREAS = [
       {
         name: 'Tools', blurb: 'Small programs that do one job.',
         children: [
-          { name: 'screen-lighting-control', blurb: 'A tiny Windows dimmer with colour temperature.', repo: 'verticillum/screen-lighting-control' },
-          { name: 'project-backlog', blurb: 'Projects not started yet, one brief each.', repo: 'ntfifwyb/project-backlog' },
-          { name: 'portfolio-website', blurb: 'This site: a hand-written 4D tesseract.', repo: 'ntfifwyb/portfolio-website' },
+          { name: 'screen-lighting-control', blurb: 'A tiny Windows dimmer with colour temperature.', repo: 'verticillum/screen-lighting-control', preview: 'previews/screen-lighting-control.webp' },
+          { name: 'project-backlog', blurb: 'Projects not started yet, one brief each.', repo: 'ntfifwyb/project-backlog', preview: 'previews/project-backlog.webp' },
+          { name: 'portfolio-website', blurb: 'This site: a hand-written 4D tesseract.', repo: 'ntfifwyb/portfolio-website', preview: 'previews/portfolio-website.webp' },
         ],
       },
       {
         name: 'Optimization', blurb: 'Making things faster and smaller.',
         children: [
-          { name: 'nfsh', blurb: 'A new, much faster engine for Need for Speed: Heat, in Rust.', repo: 'cmprssd/nfsh' },
-          { name: 'swjkja', blurb: 'A faster Rust engine for Jedi Academy, from its released source.', repo: 'cmprssd/swjkja' },
-          { name: 'inpdcmprssr', blurb: 'In-place decompressor: needs no room for both archive and files.', repo: 'cmprssd/inpdcmprssr' },
+          { name: 'nfsh', blurb: 'A new, much faster engine for Need for Speed: Heat, in Rust.', repo: 'cmprssd/nfsh', preview: 'previews/nfsh.webp' },
+          { name: 'swjkja', blurb: 'A faster Rust engine for Jedi Academy, from its released source.', repo: 'cmprssd/swjkja', preview: 'previews/swjkja.webp' },
+          { name: 'inpdcmprssr', blurb: 'In-place decompressor: needs no room for both archive and files.', repo: 'cmprssd/inpdcmprssr', preview: 'previews/inpdcmprssr.webp' },
         ],
       },
     ],
@@ -71,7 +72,7 @@ export const AREAS = [
       {
         name: 'Games', blurb: 'Games I made.',
         children: [
-          { name: 'Ituzaingó Studio', blurb: 'My game studio.', repo: 'ituzaingostudio' },
+          { name: 'Ituzaingó Studio', blurb: 'My game studio.', repo: 'ituzaingostudio', preview: 'previews/ituzaingo-studio.webp' },
         ],
       },
     ],

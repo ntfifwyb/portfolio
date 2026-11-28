@@ -49,13 +49,26 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
   back button (or the first item) after a level change made from the list. The caption
   is an `aria-live` region showing the open node's line, or the selected leaf's; a
   selected project with a link gets `open ↗`.
+- Previews: while a project is hovered or focused (a cell, a level-list button or an
+  All projects entry) or selected, its screenshot (`preview` in `site/areas.js`, a
+  640 px WebP in `site/previews/`) shows greyscale in the canvas's upper left corner,
+  with its name. The All projects entry wins over the tesseract when both apply.
 - Labels keep apart by the widest label on the level (at least 84 px), so long project
   names don't overlap side by side.
 
 ## Not yet
 
-- Private projects, previews, other pages, languages, analytics: see the later tasks.
+- Private projects, other pages, languages, analytics: see the later tasks.
   Society, Research, Workflow, AI and Security have no public projects listed yet.
+
+## Previews
+
+`tools/capture-previews.sh [slug...]` (Chromium and vips; run under `machine-guard run`)
+remakes them: a project with a `site` is shot as that page (1280×800, dark mode); a
+`repo` as its README from the public GitHub API, unauthenticated, drawn in the site's
+style (960×600); an org (`repo` without `/`) as its profile README. A fresh browser
+profile each run. Tests check every linked project has one, under 40 KB, and no file
+is left over.
 
 ## Deploy
 

@@ -26,6 +26,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const back = document.getElementById('back');
 const all = document.getElementById('all');
+const preview = document.getElementById('preview');
 
 let path = pathFromHash(ROOT, location.hash); // names from the root to the open node
 let childOfCell = []; // per cell index, the open node's child there (or undefined)
@@ -37,6 +38,8 @@ let selected = -1;
 let lastTouch = -Infinity;
 let drag = null;
 let anchors = [];
+let listPeek = null; // the All projects entry under the pointer or focus
+let previewed; // the preview image shown now
 
 // The caption: a node's line, and a link out when it is a project with one.
 function describe(node) {
@@ -52,6 +55,18 @@ function link(href, text) {
   a.textContent = text;
   a.rel = 'noopener';
   return a;
+}
+
+// A project's screenshot over the canvas, or none. Called every frame, so it only
+// touches the DOM when the image changes.
+function showPreview(node) {
+  const src = node?.preview;
+  if (src === previewed) return;
+  previewed = src;
+  preview.hidden = !src;
+  if (!src) return;
+  preview.querySelector('img').src = src;
+  preview.querySelector('figcaption').textContent = node.name;
 }
 
 // The plain list of every project, under its area and group: the way to skim it all
@@ -78,6 +93,10 @@ function listAll() {
       code.append(link(github(p.repo), 'code'));
       li.append(code);
     }
+    li.addEventListener('pointerenter', () => (listPeek = p));
+    li.addEventListener('pointerleave', () => (listPeek = null));
+    li.addEventListener('focusin', () => (listPeek = p));
+    li.addEventListener('focusout', () => (listPeek = null));
     ul.append(li);
   }
 }
@@ -252,6 +271,7 @@ function draw(now) {
 
   const focus = hovered >= 0 ? hovered : selected;
   const lit = new Set(focus >= 0 ? CELLS[focus].edges : []);
+  showPreview(listPeek ?? childOfCell[focus]);
 
   ctx.globalAlpha = 1;
   ctx.fillStyle = '#000';

@@ -14,7 +14,10 @@
     <p>Projects as a tesseract. Drag to turn it through four dimensions; click a cell to open it.</p>
   </header>
   <main>
-    <canvas id="tesseract" aria-label="A rotating tesseract; each of its eight cells is a project area. The same areas, and every project, are listed beside it."></canvas>
+    <div class="stage">
+      <canvas id="tesseract" aria-label="A rotating tesseract; each of its eight cells is a project area. The same areas, and every project, are listed beside it."></canvas>
+      <figure id="preview" hidden><img alt=""><figcaption></figcaption></figure>
+    </div>
     <nav aria-label="Project areas">
       <button type="button" id="back" hidden></button>
       <ol id="areas"></ol>

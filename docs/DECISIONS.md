@@ -64,3 +64,10 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **What is a project in the data?** A leaf below a group, with optional `repo` and `site`; the list is computed from the tree (`projects()` in `site/tree.js`), so there is still one data file. Reason: the brief's one hand-edited file. Decided by Claude, pending review.
 - **Where does the full list go?** Under the level list in the same column, always showing every project, grouped `Area / Group`. Reason: CV readers skim it without touching the 4D view; one column keeps phones simple. Decided by Claude, pending review.
 - **What does a link point to?** The live page when there is one (the courses), else the GitHub page; both shown when both exist. Reason: a reader wants the thing itself first. Decided by Claude, pending review.
+
+## 2026-11-28 (previews; decided by Claude, pending review)
+
+- **What does a preview show?** A live site as it looks; a repo as its README rendered in the site's monochrome style, not the GitHub page. Reason: GitHub's repo page above the fold is a file list that says little, and its `#readme` anchor doesn't render headlessly. Decided by Claude, pending review.
+- **Ituzaingó Studio?** Its org profile README, whose wordmark is deliberately dim on black, so the preview is nearly blank. Reason: faithful to the studio's own look; the user can swap in a screenshot. Decided by Claude, pending review.
+- **Where does it show?** One preview at a time, in the canvas's upper left corner (sticky with the canvas), greyscale by CSS, the files themselves in colour. Reason: the lower corner falls below the fold before scrolling; greyscale keeps the page monochrome while the files stay reusable. Decided by Claude, pending review.
+- **How are they made?** `tools/capture-previews.sh`, kept in the repo, with a fresh, signed-out browser and the GitHub API without credentials. Reason: reproducible, and nothing signed-in can leak into a public image. Decided by Claude, pending review.
