@@ -47,6 +47,8 @@ nav button {
 }
 nav button:hover, nav button:focus-visible, nav button[aria-pressed="true"] { color: #fff; }
 nav button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+#back { margin-bottom: 0.6rem; color: var(--fg); }
+#back[hidden] { display: none; }
 #caption { color: var(--fg); font-size: 0.9rem; line-height: 1.4; min-height: 3em; }
 
 @media (max-width: 40rem) {

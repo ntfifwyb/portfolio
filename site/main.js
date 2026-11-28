@@ -1,9 +1,11 @@
-// Draws the spinning tesseract on the canvas and wires drag, hover and the area list.
+// Draws the spinning tesseract on the canvas and wires drag, hover, the list beside it,
+// and opening a cell into a tesseract of its own (the URL hash holds the open path).
 import {
   VERTICES, EDGES, CELLS, planeRotation, multiply, apply, orthonormalize, project, nearestCell,
   spreadLabels,
 } from './tesseract.js';
-import { AREAS } from './areas.js';
+import { ROOT } from './areas.js';
+import { cellsOf, canOpen, trail, hashFromPath, pathFromHash } from './tree.js';
 
 const X = 0, Y = 1, Z = 2, W = 3;
 const SPIN = { xw: 0.11, yz: 0.05, xy: 0.02 }; // radians per second
@@ -11,6 +13,7 @@ const DRAG = 0.008; // radians per pixel
 const IDLE_RESUME_MS = 6000; // auto-spin resumes after this long untouched
 const HOVER_RADIUS = 44; // px
 const LABEL_BOX = { w: 84, h: 18 }; // px, room each label keeps clear
+const ZOOM_MS = 520; // a cell opening or closing: half zooming out, half zooming in
 
 const canvas = document.getElementById('tesseract');
 const ctx = canvas.getContext('2d');
@@ -18,8 +21,11 @@ const list = document.getElementById('areas');
 const caption = document.getElementById('caption');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const cellIndex = new Map(CELLS.map((c, i) => [c.id, i]));
-const areaOfCell = CELLS.map((c) => AREAS.find((a) => a.cell === c.id));
+const back = document.getElementById('back');
+
+let path = pathFromHash(ROOT, location.hash); // names from the root to the open node
+let childOfCell = []; // per cell index, the open node's child there (or undefined)
+let zoom = null; // { start, dir: 1 opening / -1 closing, swap, swapped }
 
 let rotation = multiply(planeRotation(X, W, 0.45), planeRotation(Y, Z, -0.35));
 let hovered = -1;
@@ -28,29 +34,77 @@ let lastTouch = -Infinity;
 let drag = null;
 let anchors = [];
 
-// The area list beside the canvas: the plain, accessible way to the same cells.
-for (const area of AREAS) {
-  const li = document.createElement('li');
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = area.name;
-  const i = cellIndex.get(area.cell);
-  button.addEventListener('pointerenter', () => (hovered = i));
-  button.addEventListener('pointerleave', () => (hovered = -1));
-  button.addEventListener('focus', () => (hovered = i));
-  button.addEventListener('blur', () => (hovered = -1));
-  button.addEventListener('click', () => select(i));
-  li.append(button);
-  list.append(li);
+// Show the node at the end of `path`: its children in the cells and in the list beside
+// the canvas (the plain, accessible way to the same cells).
+function show() {
+  const nodes = trail(ROOT, path);
+  const node = nodes.at(-1);
+  const cells = cellsOf(node);
+  childOfCell = CELLS.map((c) => cells.get(c.id));
+  hovered = -1;
+  selected = -1;
+
+  const parent = nodes.at(-2);
+  back.hidden = !parent;
+  back.textContent = parent ? `← ${parent.name}` : '';
+  caption.textContent = parent ? `${node.name}: ${node.blurb}` : '';
+
+  list.replaceChildren();
+  for (const kid of node.children ?? []) { // in the tree's order, not the cells'
+    const i = childOfCell.indexOf(kid);
+    const li = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = canOpen(kid) ? `${kid.name} ›` : kid.name;
+    button.dataset.cell = String(i);
+    if (!canOpen(kid)) button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('pointerenter', () => (hovered = i));
+    button.addEventListener('pointerleave', () => (hovered = -1));
+    button.addEventListener('focus', () => (hovered = i));
+    button.addEventListener('blur', () => (hovered = -1));
+    button.addEventListener('click', () => activate(i));
+    li.append(button);
+    list.append(li);
+  }
+}
+
+// Clicking a cell: open it if it holds a tesseract of its own, else select it.
+function activate(i) {
+  const kid = childOfCell[i];
+  if (canOpen(kid)) location.hash = hashFromPath([...path, kid.name]);
+  else select(i);
+}
+
+function up() {
+  if (path.length) location.hash = hashFromPath(path.slice(0, -1)) || '#/';
 }
 
 function select(i) {
   selected = i === selected ? -1 : i;
-  const area = areaOfCell[selected];
-  caption.textContent = area ? `${area.name}: ${area.blurb}` : '';
-  list.querySelectorAll('button').forEach((b, n) =>
-    b.setAttribute('aria-pressed', String(cellIndex.get(AREAS[n].cell) === selected)));
+  const kid = childOfCell[selected];
+  const node = trail(ROOT, path).at(-1);
+  caption.textContent = kid ? `${kid.name}: ${kid.blurb}` : path.length ? `${node.name}: ${node.blurb}` : '';
+  list.querySelectorAll('button[aria-pressed]').forEach((b) =>
+    b.setAttribute('aria-pressed', String(Number(b.dataset.cell) === selected)));
 }
+
+// The hash is the one source of the open path, so links and Back/Forward work too.
+addEventListener('hashchange', () => {
+  const next = pathFromHash(ROOT, location.hash);
+  if (next.join('/') === path.join('/')) return;
+  const dir = next.length >= path.length ? 1 : -1;
+  const focusList = list.contains(document.activeElement) || document.activeElement === back;
+  const swap = () => {
+    path = next;
+    show();
+    if (focusList) (back.hidden ? list.querySelector('button') : back)?.focus();
+  };
+  if (reducedMotion.matches) swap();
+  else zoom = { start: performance.now(), dir, swap, swapped: false };
+});
+
+back.addEventListener('click', up);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') up(); });
 
 function resize() {
   const dpr = devicePixelRatio || 1;
@@ -89,7 +143,9 @@ canvas.addEventListener('pointermove', (e) => {
 canvas.addEventListener('pointerup', (e) => {
   const [x, y] = pointer(e);
   if (drag && Math.hypot(x - drag.startX, y - drag.startY) < 5) {
-    select(nearestCell(anchors, x, y, HOVER_RADIUS));
+    const i = nearestCell(anchors, x, y, HOVER_RADIUS);
+    if (i >= 0) activate(i);
+    else if (selected >= 0) select(selected); // a click on nothing clears the selection
   }
   drag = null;
 });
@@ -104,22 +160,50 @@ function grey(w, emphasis) {
   return `rgb(${g},${g},${g})`;
 }
 
-function draw() {
+// How far a running zoom has got: a size factor and an opacity for this frame.
+// Opening, the old tesseract grows and fades, then the new one grows in from small;
+// closing runs the other way.
+function zoomStep(now) {
+  if (!zoom) return { k: 1, alpha: 1 };
+  const t = Math.min(1, (now - zoom.start) / ZOOM_MS);
+  if (t >= 0.5 && !zoom.swapped) {
+    zoom.swapped = true;
+    zoom.swap();
+  }
+  const ease = (u) => u * u * (3 - 2 * u);
+  const out = t < 0.5;
+  const u = ease(out ? t * 2 : (1 - t) * 2); // 0 at rest, 1 at the swap
+  const big = 1 + 1.6 * u;
+  const small = 1 - 0.7 * u;
+  const k = (zoom.dir > 0) === out ? big : small;
+  if (t >= 1) zoom = null;
+  return { k, alpha: 1 - u };
+}
+
+function draw(now) {
   const { width, height } = canvas.getBoundingClientRect();
-  const scale = Math.min(width, height) * 0.15;
+  const { k, alpha } = zoomStep(now);
+  const scale = Math.min(width, height) * 0.15 * k;
   const cx = width / 2;
   const cy = height / 2;
   const toScreen = ([x, y, w]) => [cx + x * scale, cy - y * scale, w];
 
   const points = VERTICES.map((v) => toScreen(project(apply(rotation, v))));
-  const raw = CELLS.map((c) => toScreen(project(apply(rotation, c.anchor))));
-  anchors = spreadLabels(raw, LABEL_BOX.w, LABEL_BOX.h).map(([x, y], i) => [x, y, raw[i][2]]);
+  // Labels only for cells that hold something; empty cells get no anchor, so they
+  // can't be hovered or clicked and don't push other labels around.
+  const filled = CELLS.flatMap((c, i) => (childOfCell[i] ? [i] : []));
+  const raw = filled.map((i) => toScreen(project(apply(rotation, CELLS[i].anchor))));
+  const spread = spreadLabels(raw, LABEL_BOX.w, LABEL_BOX.h);
+  anchors = CELLS.map(() => [Infinity, Infinity, 0]);
+  filled.forEach((i, n) => (anchors[i] = [spread[n][0], spread[n][1], raw[n][2]]));
 
   const focus = hovered >= 0 ? hovered : selected;
   const lit = new Set(focus >= 0 ? CELLS[focus].edges : []);
 
+  ctx.globalAlpha = 1;
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, width, height);
+  ctx.globalAlpha = alpha;
   ctx.lineCap = 'round';
 
   // Far edges first, so near ones draw over them.
@@ -144,12 +228,14 @@ function draw() {
   ctx.strokeStyle = '#000';
   ctx.lineWidth = 4;
   anchors.forEach(([x, y, w], i) => {
-    const area = areaOfCell[i];
-    if (!area) return;
-    ctx.strokeText(area.name, x, y); // black halo keeps text readable over edges
+    const kid = childOfCell[i];
+    if (!kid) return;
+    const label = canOpen(kid) ? `${kid.name} ›` : kid.name; // › marks a cell that opens
+    ctx.strokeText(label, x, y); // black halo keeps text readable over edges
     ctx.fillStyle = i === focus ? '#fff' : grey(w, focus < 0 ? 0 : -1);
-    ctx.fillText(area.name, x, y);
+    ctx.fillText(label, x, y);
   });
+  ctx.globalAlpha = 1;
 }
 
 let last = performance.now();
@@ -163,10 +249,11 @@ function frame(now) {
     rotation = multiply(planeRotation(X, Y, SPIN.xy * dt), rotation);
   }
   rotation = orthonormalize(rotation);
-  draw();
+  draw(now);
   requestAnimationFrame(frame);
 }
 
 addEventListener('resize', resize);
 resize();
+show();
 requestAnimationFrame(frame);

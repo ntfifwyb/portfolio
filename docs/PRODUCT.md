@@ -15,6 +15,10 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
   4D → 3D (viewer at w = 3) then 3D → 2D (viewer at z = 4).
 - Cells: `-w` inner cube, `+w` outer cube, `±x`, `±y`, `±z` the six side cells. Areas are
   mapped to cells in `site/areas.js`.
+- Recursive: `site/areas.js` is a tree (8 areas, then their groups; projects later).
+  Each node holds at most 8 children; those without an explicit `cell` fill the free
+  cells inner cube first, then outer, then sides (`CELL_ORDER` in `site/tree.js`).
+  Empty cells are drawn but have no label and can't be hovered or clicked.
 - Shading: edges and labels are grey by their rotated w (nearer is brighter); the
   focused cell's 12 edges are white and thicker, the rest dim.
 - Labels sit at a fixed point on each cell and are nudged apart vertically so they
@@ -26,14 +30,23 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
   `prefers-reduced-motion`.
 - Drag: horizontal turns the xw plane (cells swap inside and out), vertical tilts yz;
   0.008 rad per pixel. Auto-spin resumes 6 s after the last touch.
-- Hover within 44 px of a label lights its cell. Click (under 5 px of movement) selects
-  it and shows the area's line under the list; clicking again clears it.
-- The area list does the same with mouse, keyboard focus and click (`aria-pressed`),
-  and the caption is an `aria-live` region.
+- Hover within 44 px of a label lights its cell. Click (under 5 px of movement) opens
+  a cell that has children (its label ends in `›`); a leaf is selected instead and its
+  line shows under the list; clicking it again, or on nothing, clears it.
+- Opening and closing play a 0.52 s zoom (the old tesseract grows and fades, the new
+  one grows in; reversed going back); instant under reduced motion. The rotation
+  carries over between levels.
+- Back: the `← parent` button above the list, Escape, or the browser's Back button.
+  The URL hash is the one source of the open path (`#/workflow`); unknown or leaf
+  names in it are dropped.
+- The list shows the open node's children in the tree's order and does the same with
+  mouse, keyboard focus and click (leaves get `aria-pressed`); focus moves to the
+  back button (or the first item) after a level change made from the list. The caption
+  is an `aria-live` region showing the open node's line.
 
 ## Not yet
 
-- Opening a cell into its own tesseract, projects, previews, other pages, languages,
+- Projects inside the groups, previews, other pages, languages,
   analytics: see the later tasks.
 
 ## Deploy
