@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Checks every PR must pass, run on this machine by `local-ci` (claude-toolkit).
+# The site is static: plain HTML, CSS and ES modules in site/, no build step.
+set -euo pipefail
+cd "$(dirname "$0")"
+step() { echo; echo "== $*"; }
+
+step "no build output or secrets tracked"
+if git ls-files | grep -E '(^|/)(node_modules|\.wrangler|dist)/|(^|/)\.env'; then
+  echo "remove build output or secrets"; exit 1
+fi
+
+step "nothing private in the public repo"
+if git grep -nE '/home/[a-z]+/|@gmail\.com' -- . ':!.local-ci'; then
+  echo "private path or email; remove it"; exit 1
+fi
+
+step "JavaScript syntax"
+while IFS= read -r f; do
+  node --check "$f"
+done < <(git ls-files '*.js' '*.mjs')
+
+step "unit tests"
+mapfile -t tests < <(git ls-files 'test/*.test.js' 'test/*.test.mjs')
+if [ ${#tests[@]} -gt 0 ]; then
+  node --test "${tests[@]}"
+else
+  echo "no tests yet"
+fi
