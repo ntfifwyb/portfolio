@@ -8,6 +8,7 @@ import { ROOT } from './areas.js';
 import {
   cellsOf, canOpen, trail, hashFromPath, pathFromHash, projects, linkOf, github,
 } from './tree.js';
+import { initLang, t } from './i18n.js';
 
 const X = 0, Y = 1, Z = 2, W = 3;
 const SPIN = { xw: 0.11, yz: 0.05, xy: 0.02 }; // radians per second
@@ -44,9 +45,9 @@ let previewed; // the preview image shown now
 // The caption: a node's line, and a link out when it is a project with one.
 function describe(node) {
   if (!node) return caption.replaceChildren();
-  caption.replaceChildren(`${node.name}: ${node.blurb}`);
+  caption.replaceChildren(`${t(node.name)}: ${t(node.blurb)}`);
   const href = linkOf(node);
-  if (href) caption.append(' ', link(href, 'open ↗'));
+  if (href) caption.append(' ', link(href, t('open ↗')));
 }
 
 function link(href, text) {
@@ -77,8 +78,9 @@ function listAll() {
   for (const p of projects(ROOT)) {
     if (p.path.join(' / ') !== section) {
       section = p.path.join(' / ');
+      const heading = p.path.map(t).join(' / ');
       const h3 = document.createElement('h3');
-      h3.textContent = section;
+      h3.textContent = heading;
       ul = document.createElement('ul');
       all.append(h3, ul);
     }
@@ -86,11 +88,11 @@ function listAll() {
     const href = linkOf(p);
     li.append(href ? link(href, p.name) : p.name);
     const blurb = document.createElement('span');
-    blurb.textContent = p.blurb;
+    blurb.textContent = t(p.blurb);
     li.append(blurb);
     if (p.site && p.repo) {
       const code = document.createElement('small');
-      code.append(link(github(p.repo), 'code'));
+      code.append(link(github(p.repo), t('code')));
       li.append(code);
     }
     li.addEventListener('pointerenter', () => (listPeek = p));
@@ -113,7 +115,7 @@ function show() {
 
   const parent = nodes.at(-2);
   back.hidden = !parent;
-  back.textContent = parent ? `← ${parent.name}` : '';
+  back.textContent = parent ? `← ${t(parent.name)}` : '';
   describe(parent ? node : null);
 
   list.replaceChildren();
@@ -219,7 +221,7 @@ canvas.addEventListener('pointerup', (e) => {
 canvas.addEventListener('pointercancel', () => (drag = null));
 canvas.addEventListener('pointerleave', () => { if (!drag) hovered = -1; });
 
-const labelOf = (kid) => (canOpen(kid) ? `${kid.name} ›` : kid.name); // › marks a cell that opens
+const labelOf = (kid) => (canOpen(kid) ? `${t(kid.name)} ›` : t(kid.name)); // › marks a cell that opens
 
 function grey(w, emphasis) {
   // Nearer in w (the outer cube's side) is brighter: a depth cue in greys only.
@@ -327,6 +329,12 @@ function frame(now) {
 
 addEventListener('resize', resize);
 resize();
+// A language switch redraws the scripted text; the open level and its selection reset.
+initLang(() => {
+  all.replaceChildren();
+  listAll();
+  show();
+});
 listAll();
 show();
 requestAnimationFrame(frame);

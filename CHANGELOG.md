@@ -3,6 +3,14 @@
 All notable changes to this project are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/).
 
+## [0.7.0] - 2026-11-28
+
+### Added
+
+- Languages: English, Español, Deutsch and Esperanto, switched at the top of every page
+  and remembered. A link can pick one with `?lang=es`, `?lang=de` or `?lang=eo`; first
+  visits follow the browser's language. The translations are drafts awaiting review.
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

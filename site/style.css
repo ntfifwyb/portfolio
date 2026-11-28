@@ -103,3 +103,14 @@ body.page .empty { margin: 0; color: var(--dim); }
   nav ol { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
   nav button { width: auto; }
 }
+
+/* The language switch, top right of the header. */
+header { position: relative; }
+.langs { position: absolute; top: 1.25rem; right: 1.5rem; display: flex; gap: 0.8rem; font-size: 0.8rem; }
+.langs button { all: unset; color: var(--dim); cursor: pointer; }
+.langs button:hover, .langs button[aria-pressed="true"] { color: #fff; }
+.langs button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 0.2em; }
+.langs button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+@media (max-width: 40rem) {
+  .langs { position: static; margin-top: 0.5rem; flex-wrap: wrap; }
+}

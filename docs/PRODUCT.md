@@ -77,9 +77,33 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 
 ![Hobbies page](img/hobbies-page.png)
 
+## Languages
+
+- English, Español, Deutsch, Esperanto: a switch at the top right of every page (under
+  the handle on phones), each language named in itself; the chosen one is underlined.
+- Which shows first: `?lang=es|de|eo|en` in the URL (a link for a CV in that language),
+  else the visitor's last choice (saved in `localStorage`), else the first of the
+  browser's languages the site has (`es-AR` counts as Spanish), else English. Choosing
+  drops `?lang=` from the URL, so the saved choice rules from then on.
+- English is the source. `site/lang/<code>.js` maps each English text to its
+  translation: Claude's drafts, pending the user's review. Static text in the HTML is
+  marked `data-i18n` (its text) or `data-i18n-attr` (attributes such as `aria-label`
+  and the meta description); scripts translate with `t()` from `site/i18n.js`. Without
+  JavaScript the pages stay in English.
+- Translated: page text, titles, area and group names, every line, skills. Not
+  translated: project names and the `ntfifwyb` handle. URL hashes stay English
+  (`#/learning`), so links work in every language.
+- Switching redraws the page in place; on the main page the open level stays and a
+  selection clears.
+- Tests check every English text (found in the HTML, the data files and the scripts'
+  `t('…')` calls) has a translation in each language, and that no translation is left
+  over, so changing an English text fails until its translations follow.
+
+![The main page in Spanish](img/languages-es.png)
+
 ## Not yet
 
-- Private projects, hobby entries, a contact page, languages, analytics: see the later tasks.
+- Private projects, hobby entries, a contact page, analytics: see the later tasks.
   Society, Research, Workflow, AI and Security have no public projects listed yet.
 
 ## Previews

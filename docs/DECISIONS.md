@@ -83,3 +83,11 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **What goes on it now?** Nothing invented: an empty `HOBBIES` list and the text "Nothing here yet.", kept in the HTML so it shows without JavaScript. Reason: hobbies are the user's to give. Decided by Claude, pending review.
 - **Linked before it has content?** Yes, as **Hobbies** beside Skills, per the task. The user can drop the link in `site/index.html` if an empty page shouldn't be public yet. Decided by Claude, pending review.
 - **Shape?** As the Skills page, one flat list: name, line, optional https links. Reason: one pattern for the plain pages; groups can come if the list grows. Decided by Claude, pending review.
+
+## 2026-11-28 (languages; decided by Claude, pending review)
+
+- **What are the translation keys?** The English text itself, in one file per language (`site/lang/es.js`, `de.js`, `eo.js`). Reason: the data files stay English and unchanged, a reviewer reads source and translation side by side, and a test fails when an English text changes until its translations follow. Decided by Claude, pending review.
+- **Toggle or dropdown?** A row of four buttons, each language in its own name, top right. Reason: one click, and visible to a reader who doesn't know the site's language. Decided by Claude, pending review.
+- **Which language shows first?** `?lang=` in the URL, else the saved choice, else the browser's languages, else English. Reason: the CV link can carry a language, and a returning visitor keeps theirs. Decided by Claude, pending review.
+- **What isn't translated?** Project names (they are repo and product names), the handle, and URL hashes (kept English so shared links work in every language). Workflow's Backlog, Handoff and Autopilot keep their English names too, as the names of the tools. Decided by Claude, pending review.
+- **Esperanto for AI?** "AI" (as used in Esperanto, *artefarita inteligenteco*). Spanish "IA", German "KI". Decided by Claude, pending review.
