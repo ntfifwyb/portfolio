@@ -93,7 +93,7 @@ test('translate falls back to the English for texts without an entry', () => {
 });
 
 test('every page has the language switch and loads a script that draws it', () => {
-  for (const [f, js] of [['index.html', 'main.js'], ['skills.html', 'skills-page.js'], ['hobbies.html', 'hobbies-page.js']]) {
+  for (const [f, js] of [['index.html', 'main.js'], ['skills.html', 'skills-page.js'], ['hobbies.html', 'hobbies-page.js'], ['contact.html', 'contact-page.js']]) {
     assert.match(read(f), /<div id="langs" class="langs" role="group" aria-label="Language" data-i18n-attr="aria-label"><\/div>/, f);
     assert.match(read(js), /initLang\(/, js);
   }

@@ -5,6 +5,13 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-11-29
+
+### Added
+
+- A **Contact** page, linked from the home page, with GitHub and LinkedIn; every page's
+  footer links both too. In all four languages.
+
 ## [0.9.0] - 2026-11-29
 
 ### Added

@@ -22,6 +22,8 @@ header h1 { margin: 0; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.08
 header p, footer { margin: 0.3rem 0 0; color: var(--dim); font-size: 0.85rem; max-width: 46rem; }
 header h1 a { text-decoration: none; }
 header .pages { color: var(--fg); }
+footer p { margin: 0.3rem 0 0; }
+footer .links { color: var(--fg); }
 
 main { display: block; max-width: 46rem; padding: 0 1.5rem 2rem; min-width: 0; }
 
@@ -114,7 +116,7 @@ details.all summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; lett
 @media (max-width: 64rem) { #side { display: none; } }
 @media (min-width: 64.01rem) { .reading-line { right: auto; width: 47.5rem; } }
 
-/* Plain text pages (skills, hobbies). */
+/* Plain text pages (skills, hobbies, contact). */
 body.page main { max-width: 44rem; }
 body.page section { padding-top: 1rem; border-top: 1px solid var(--line); margin-top: 1rem; }
 body.page h2 { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }

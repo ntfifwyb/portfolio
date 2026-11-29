@@ -24,6 +24,10 @@ export default {
   'What I do away from the projects.': 'Was ich abseits der Projekte mache.',
   'Hobbies: what I do away from the projects.': 'Hobbys: was ich abseits der Projekte mache.',
   'Nothing here yet.': 'Hier ist noch nichts.',
+  'Contact': 'Kontakt',
+  'Contact · Thiago López Bello': 'Kontakt · Thiago López Bello',
+  'Where to find me online.': 'Wo man mich online findet.',
+  'Contact: where to find me online.': 'Kontakt: wo man mich online findet.',
 
   // Areas and groups (areas.js)
   'All areas': 'Alle Bereiche',
