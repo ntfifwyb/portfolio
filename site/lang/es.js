@@ -3,7 +3,7 @@
 // no entry is left over, so a changed English text shows up as missing.
 export default {
   // Pages
-  'ntfifwyb · portfolio': 'ntfifwyb · portafolio',
+  'Thiago López Bello · portfolio': 'Thiago López Bello · portafolio',
   'Projects, shown as a rotating tesseract: AI at the core, seven areas around it.': 'Proyectos, mostrados como un teseracto que gira: la IA en el centro y siete áreas alrededor.',
   'Skills': 'Habilidades',
   'Hobbies': 'Pasatiempos',
@@ -16,10 +16,10 @@ export default {
   'open ↗': 'abrir ↗',
   'code': 'código',
   'in': 'en',
-  'Skills · ntfifwyb': 'Habilidades · ntfifwyb',
+  'Skills · Thiago López Bello': 'Habilidades · Thiago López Bello',
   'Languages and tools, each with the projects that use them.': 'Lenguajes y herramientas, cada uno con los proyectos que lo usan.',
   'Skills: what my public projects are built with, and where to see each.': 'Habilidades: con qué están hechos mis proyectos públicos, y dónde ver cada una.',
-  'Hobbies · ntfifwyb': 'Pasatiempos · ntfifwyb',
+  'Hobbies · Thiago López Bello': 'Pasatiempos · Thiago López Bello',
   'What I do away from the projects.': 'Lo que hago fuera de los proyectos.',
   'Hobbies: what I do away from the projects.': 'Pasatiempos: lo que hago fuera de los proyectos.',
   'Nothing here yet.': 'Todavía no hay nada aquí.',

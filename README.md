@@ -6,7 +6,7 @@ cube, seven project areas are the other cells, and each cell opens into a tesser
 
 Live: <https://portfolio-website-3e6.pages.dev/>
 
-Status: the tesseract with every public project, a project list, previews, skills and hobbies pages, in English, Spanish, German and Esperanto (v0.7.0). Spec: [docs/BRIEF.md](docs/BRIEF.md);
+Status: the tesseract with every public project, a project list, previews, skills and hobbies pages, in English, Spanish, German and Esperanto (v0.7.1). Spec: [docs/BRIEF.md](docs/BRIEF.md);
 what it does: [docs/PRODUCT.md](docs/PRODUCT.md).
 
 ## Run

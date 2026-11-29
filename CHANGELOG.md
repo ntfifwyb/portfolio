@@ -5,8 +5,11 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-11-29
+
 ### Changed
 
+- The site shows the name Thiago López Bello instead of the handle `ntfifwyb`.
 - The repository is now `ntfifwyb/portfolio` (was `portfolio-website`); the live URL is unchanged.
 
 ## [0.7.0] - 2026-11-28

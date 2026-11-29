@@ -91,7 +91,7 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
   and the meta description); scripts translate with `t()` from `site/i18n.js`. Without
   JavaScript the pages stay in English.
 - Translated: page text, titles, area and group names, every line, skills. Not
-  translated: project names and the `ntfifwyb` handle. URL hashes stay English
+  translated: project names and the name `Thiago López Bello`. URL hashes stay English
   (`#/learning`), so links work in every language.
 - Switching redraws the page in place; on the main page the open level stays and a
   selection clears.
