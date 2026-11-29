@@ -1,16 +1,13 @@
-// The tesseract's tree: 8 top areas, each opening into a tesseract of its groups,
-// and groups into their projects. Hand-edited; the one data file for the tesseract and
-// the project list. `cell` is a cell id from tesseract.js (-w the inner cube, +w the
-// outer cube); children without one take the free cells in CELL_ORDER (tree.js).
-// A node holds at most 8 children: nest deeper for more.
+// The site's tree: the areas, their groups, and the groups' projects, in the order the
+// home page shows them. Hand-edited; the one data file for the page and the project list.
 // A project (a leaf below a group) may have `repo` (its path on GitHub) and `site`
 // (its live page), and `preview` (a screenshot in site/previews/, made by
 // tools/capture-previews.sh). Public projects only for now: no private names or details here.
 
 export const AREAS = [
-  { cell: '-w', name: 'AI', blurb: 'The core: AI runs through every other area.' },
+  { name: 'AI', blurb: 'The core: AI runs through every other area.' },
   {
-    cell: '+w', name: 'Workflow', blurb: 'How I build: backlog, handoff, autopilot, local CI.',
+    name: 'Workflow', blurb: 'How I build: backlog, handoff, autopilot, local CI.',
     children: [
       { name: 'Backlog', blurb: 'Ideas become briefs before they become projects.' },
       { name: 'Handoff', blurb: 'Each session ends with the prompt for the next.' },
@@ -19,7 +16,7 @@ export const AREAS = [
     ],
   },
   {
-    cell: '-x', name: 'Learning', blurb: 'Anki and pedagogy.',
+    name: 'Learning', blurb: 'Anki and pedagogy.',
     children: [
       {
         name: 'Anki', blurb: 'Spaced-repetition decks and tools.',
@@ -46,14 +43,14 @@ export const AREAS = [
     ],
   },
   {
-    cell: '+x', name: 'Building', blurb: 'Tools and optimization.',
+    name: 'Building', blurb: 'Tools and optimization.',
     children: [
       {
         name: 'Tools', blurb: 'Small programs that do one job.',
         children: [
           { name: 'screen-lighting-control', blurb: 'A tiny Windows dimmer with colour temperature.', repo: 'verticillum/screen-lighting-control', preview: 'previews/screen-lighting-control.webp' },
           { name: 'project-backlog', blurb: 'Projects not started yet, one brief each.', repo: 'ntfifwyb/project-backlog', preview: 'previews/project-backlog.webp' },
-          { name: 'portfolio', blurb: 'This site: a hand-written 4D tesseract.', repo: 'ntfifwyb/portfolio', preview: 'previews/portfolio.webp' },
+          { name: 'portfolio', blurb: 'This site: it shows itself compressed, and unfurls as you read.', repo: 'ntfifwyb/portfolio', preview: 'previews/portfolio.webp' },
         ],
       },
       {
@@ -67,7 +64,7 @@ export const AREAS = [
     ],
   },
   {
-    cell: '-y', name: 'Play', blurb: 'Games.',
+    name: 'Play', blurb: 'Games.',
     children: [
       {
         name: 'Games', blurb: 'Games I made.',
@@ -78,20 +75,20 @@ export const AREAS = [
     ],
   },
   {
-    cell: '+y', name: 'Society', blurb: 'Entrepreneurship and bureaucracy.',
+    name: 'Society', blurb: 'Entrepreneurship and bureaucracy.',
     children: [
       { name: 'Entrepreneurship', blurb: 'Starting things.' },
       { name: 'Bureaucracy', blurb: 'Making paperwork less painful.' },
     ],
   },
   {
-    cell: '-z', name: 'Research', blurb: 'Machine learning and mathematics.',
+    name: 'Research', blurb: 'Machine learning and mathematics.',
     children: [
       { name: 'ML', blurb: 'Machine learning.' },
       { name: 'Math', blurb: 'Mathematics.' },
     ],
   },
-  { cell: '+z', name: 'Security', blurb: 'Coming soon.' },
+  { name: 'Security', blurb: 'Coming soon.' },
 ];
 
 export const ROOT = { name: 'All areas', children: AREAS };

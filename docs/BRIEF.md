@@ -45,7 +45,7 @@ to put on a CV.
   Later; list not final).
 - Projects shown as a decompressor: everything starts squashed and decompresses as the
   visitor reads; the whole site stays a few KB (user, 2026-11-29; replaced the tesseract).
-  The design itself is still open.
+  The design: Unfurl with Huffman's speed-up (built in v0.8.0).
 - A plain text list of all projects.
 - Pages for skills, hobbies, contact.
 - Hover previews (screenshot, video) for every project.

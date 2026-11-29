@@ -22,8 +22,8 @@ export const SKILLS = [
       { name: 'Vulkan', line: 'A renderer written from scratch (ash, gpu-allocator, naga).', used: ['nfsh'] },
       { name: 'Game file formats', line: 'Reading a game\'s archives and assets from the player\'s own copy.', used: ['nfsh'] },
       { name: 'Windows API', line: 'Gamma ramps, DDC/CI monitor control and overlays.', used: ['screen-lighting-control'] },
-      { name: 'Compression', line: 'Extracting an archive in place, freeing what was read.', used: ['inpdcmprssr'] },
-      { name: '4D geometry', line: 'Rotations and projections of a tesseract, by hand.', used: ['portfolio', 'higher-dimensions'] },
+      { name: 'Compression', line: 'Extracting an archive in place, freeing what was read; LZ77 for this site.', used: ['inpdcmprssr', 'portfolio'] },
+      { name: '4D geometry', line: 'Projections, slices and nets of four-dimensional shapes.', used: ['higher-dimensions'] },
     ],
   },
   {

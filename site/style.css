@@ -2,6 +2,7 @@
   --fg: #e6e6e6;
   --dim: #8a8a8a;
   --line: #333;
+  --serif: Georgia, 'Times New Roman', serif; /* system fonts only: the site stays a few KB */
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--fg);
   background: #000;
@@ -18,36 +19,87 @@ body {
 
 header, footer { padding: 1.25rem 1.5rem; }
 header h1 { margin: 0; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.08em; }
-header p, footer { margin: 0.3rem 0 0; color: var(--dim); font-size: 0.85rem; }
+header p, footer { margin: 0.3rem 0 0; color: var(--dim); font-size: 0.85rem; max-width: 46rem; }
+header h1 a { text-decoration: none; }
+header .pages { color: var(--fg); }
 
-main {
-  display: grid;
-  grid-template-columns: 1fr minmax(12rem, 18rem);
-  min-height: 0;
-}
+main { display: block; max-width: 46rem; padding: 0 1.5rem 2rem; min-width: 0; }
 
-.stage {
-  position: sticky; /* stays in view while the project list beside it scrolls */
+a { color: var(--fg); text-underline-offset: 0.2em; text-decoration-color: var(--dim); }
+a:hover, a:focus-visible { color: #fff; text-decoration-color: #fff; }
+a:focus-visible, button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+
+/* Home: the page as its compressed form. */
+body.home main { padding-bottom: 45vh; } /* room for the last tokens to reach the line */
+
+.bar {
+  position: sticky;
   top: 0;
-  height: 100vh;
-  min-height: 60vh;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  background: #000;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 0.75rem;
 }
+.bar b { color: var(--fg); font-weight: 400; font-variant-numeric: tabular-nums; }
+.bar button { font: inherit; color: var(--fg); background: none; border: 1px solid var(--line); padding: 0.25rem 0.6rem; cursor: pointer; }
+.bar button:hover { border-color: var(--fg); }
 
-#tesseract {
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: none;
-  cursor: grab;
+#page { display: grid; gap: 1.5rem; padding-top: 1.5rem; }
+.blk { overflow-wrap: anywhere; line-height: 1.5; }
+.blk.intro { font: 400 clamp(1.4rem, 3.4vw, 2rem)/1.3 var(--serif); }
+.blk.area { font: 400 1.8rem/1.15 var(--serif); border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 0.5rem; }
+.blk.group { margin-bottom: -1rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.blk.entry { font-size: 0.85rem; }
+.blk.entry > * { display: block; }
+.blk.entry .name { font-weight: 600; }
+.blk.entry .repo { color: var(--dim); font-size: 0.75rem; }
+
+/* A copy token: a pill until it opens, then its words, flashing as they pour in. The
+   words stay in the page for screen readers (the pill is aria-hidden). */
+.pill {
+  display: inline-block;
+  margin: 0 0.08em;
+  padding: 0 0.35em;
+  border: 1px solid #444;
+  border-radius: 2px;
+  color: var(--dim);
+  font: 600 0.62em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.02em;
+  vertical-align: 0.12em;
+  white-space: nowrap;
 }
+.ref:not(.open) .txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ref.open .pill { display: none; }
+.ref.open .txt { animation: pour 0.9s ease-out; }
+@keyframes pour { from { background: var(--fg); color: #000; } }
+@media (prefers-reduced-motion: reduce) { .ref.open .txt { animation: none; } }
 
-/* A project's screenshot, over the canvas's upper left corner while it is hovered,
-   focused or selected. Greyscale, to stay in the site's monochrome. */
+/* The reading line, fixed across the screen (its height is set from unfurl.js). */
+.reading-line { position: fixed; left: 0; right: 0; z-index: 3; border-top: 1px dashed #3a3a3a; pointer-events: none; }
+.reading-line span { position: absolute; right: 1.5rem; top: -1.4em; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #555; }
+
+/* The plain list of every project. */
+details.all { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+details.all summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+#all h3 { margin: 0.9rem 0 0.3rem; font-size: 0.8rem; font-weight: 400; color: var(--dim); }
+#all ul { list-style: none; margin: 0; padding: 0; }
+#all li { margin: 0 0 0.45rem; font-size: 0.85rem; line-height: 1.35; }
+#all li span, #all li small { display: block; color: var(--dim); }
+
+/* A project's screenshot, beside the column while it is hovered or focused. Greyscale,
+   to stay in the site's monochrome; only where there is room beside the text. */
 #preview {
-  position: absolute;
-  left: 1.5rem;
-  top: 1rem;
-  width: min(20rem, 45%);
+  position: fixed;
+  left: 50rem;
+  top: 5rem;
+  z-index: 5;
+  width: min(22rem, calc(100vw - 52rem));
   margin: 0;
   pointer-events: none;
   background: #000;
@@ -56,38 +108,10 @@ main {
 #preview[hidden] { display: none; }
 #preview img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; filter: grayscale(1); }
 #preview figcaption { padding: 0.3rem 0.5rem; font-size: 0.75rem; color: var(--dim); }
+@media (max-width: 64rem) { #preview { display: none; } }
 
-nav { padding: 1rem 1.5rem; border-left: 1px solid var(--line); }
-nav ol { list-style: none; margin: 0; padding: 0; }
-nav button {
-  all: unset;
-  display: block;
-  width: 100%;
-  padding: 0.35rem 0;
-  color: var(--dim);
-  cursor: pointer;
-}
-nav button:hover, nav button:focus-visible, nav button[aria-pressed="true"] { color: #fff; }
-nav button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
-#back { margin-bottom: 0.6rem; color: var(--fg); }
-#back[hidden] { display: none; }
-#caption { color: var(--fg); font-size: 0.9rem; line-height: 1.4; min-height: 3em; }
-
-nav section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-nav h2 { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
-nav h3 { margin: 0.9rem 0 0.3rem; font-size: 0.8rem; font-weight: 400; color: var(--dim); }
-#all ul { list-style: none; margin: 0; padding: 0; }
-#all li { margin: 0 0 0.45rem; font-size: 0.85rem; line-height: 1.35; }
-#all li span, #all li small { display: block; color: var(--dim); }
-a { color: var(--fg); text-underline-offset: 0.2em; text-decoration-color: var(--dim); }
-a:hover, a:focus-visible { color: #fff; text-decoration-color: #fff; }
-
-/* Links to the other pages, under the handle. */
-header .pages { color: var(--fg); }
-header h1 a { text-decoration: none; }
-
-/* Plain text pages (skills): one readable column. */
-body.page main { display: block; max-width: 44rem; padding: 0 1.5rem 2rem; }
+/* Plain text pages (skills, hobbies). */
+body.page main { max-width: 44rem; }
 body.page section { padding-top: 1rem; border-top: 1px solid var(--line); margin-top: 1rem; }
 body.page h2 { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 body.page dl { margin: 0; }
@@ -95,14 +119,6 @@ body.page dt { margin-top: 0.8rem; font-weight: 600; }
 body.page dd { margin: 0.15rem 0 0; font-size: 0.9rem; line-height: 1.4; }
 body.page dd small { display: block; color: var(--dim); font-size: 0.8rem; }
 body.page .empty { margin: 0; color: var(--dim); }
-
-@media (max-width: 40rem) {
-  main { grid-template-columns: 1fr; }
-  .stage { position: relative; height: 70vh; }
-  nav { border-left: 0; border-top: 1px solid var(--line); }
-  nav ol { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
-  nav button { width: auto; }
-}
 
 /* The language switch, top right of the header. */
 header { position: relative; }

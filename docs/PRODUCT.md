@@ -4,62 +4,58 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 
 ## Layout
 
-- Static site in `site/` (HTML, CSS, ES modules; no build step), served by Cloudflare Pages.
-- Header (handle and a one-line hint), the tesseract canvas (sticky, one viewport high),
-  the list column beside it (below it on screens narrower than 40rem), and a licence line.
-- The list column: the open node's children, its caption, then **All projects**: every
-  project under an `Area / Group` heading, in the tree's order, its name linking to its
-  live page (else its GitHub page), its line below, and a `code` link when it has both.
+- Static site in `site/` (HTML, CSS, ES modules; no build step, no web fonts), served by
+  Cloudflare Pages.
+- Header (name, Skills and Hobbies links, a one-line hint), a sticky bar (`N of M letters
+  unfurled` and an **Unfurl everything** button), the page itself in one column, the plain
+  **All projects** list (folded in a `<details>`), and a licence line.
+- The page is, in order: an intro sentence, then each area (`Area. Its line.`), its groups
+  (`GROUP · its line`) and their projects (name, line, `github.com/<repo>`). A project's
+  name links to its live page, else its GitHub page; the repo line links to GitHub only
+  when the name goes to a live page. Groups without projects (Workflow's, Society's,
+  Research's) show as entries without links.
+- All projects: every project under an `Area / Group` heading, in the tree's order, its
+  name linking like on the page, its line below, and a `code` link when it has both.
 
-## The tesseract
+![The home page](img/home.png)
 
-- Geometry and maths in `site/tesseract.js` (pure, unit-tested): 16 vertices, 32 edges,
-  8 cubic cells; 4×4 rotation matrices, re-orthonormalized every frame; perspective
-  4D → 3D (viewer at w = 3) then 3D → 2D (viewer at z = 4).
-- Cells: `-w` inner cube, `+w` outer cube, `±x`, `±y`, `±z` the six side cells. Areas are
-  mapped to cells in `site/areas.js`.
-- Recursive: `site/areas.js` is a tree (8 areas, then their groups, then projects).
-  A project is a leaf below a group, with `name`, `blurb`, and optional `repo` (path
-  on GitHub) and `site` (live page). Only public projects are in it for now.
-  Each node holds at most 8 children; those without an explicit `cell` fill the free
-  cells inner cube first, then outer, then sides (`CELL_ORDER` in `site/tree.js`).
-  Empty cells are drawn but have no label and can't be hovered or clicked.
-- Shading: edges and labels are grey by their rotated w (nearer is brighter); the
-  focused cell's 12 edges are white and thicker, the rest dim.
-- Labels sit at a fixed point on each cell and are nudged apart vertically so they
-  never overlap; each has a black halo.
+## The decompressor
 
-## Interaction
+- The page is shown as its own LZ77-compressed form (`site/lz77.js`, pure, unit-tested):
+  each run of text (an intro, an area line, a name, a line, a repo) becomes literal
+  letters plus copy tokens. A token is a small pill, `↶86·12`: go back 86 letters and copy
+  12. Greedy matching, copies of 4 to 255 letters from anywhere earlier on the page, never
+  spanning two runs. About half the English page is copies (183 tokens, 1,410 of 2,669
+  letters); it is recompressed in the browser on each load and language switch (~20 ms).
+- A dashed **reading line** is fixed across the screen at 62% of its height
+  (`READING_LINE` in `site/unfurl.js`). A token that scrolls above it is queued, and the
+  decoder opens the queue in order: the pill gives way to its words, which flash white
+  and fade in.
+- Pacing (Huffman's speed-up): the decoder waits 450 ms before the second token, then
+  each wait is 0.8 of the last, down to 12 ms (`gapAfter`), counted over the visit. The
+  first handful open one by one, so the mechanism shows; after about 15 it keeps up with
+  any scroll.
+- Scrolling back up folds tokens again once they are 48 px below the line. Folding only
+  happens on the way up, so text reflowing as words open never folds anything.
+- **Unfurl everything** opens every token at once; **Fold it back up** returns to
+  scrolling. Under `prefers-reduced-motion` everything starts open, with no flash.
+- Screen readers get the full text: the pills are `aria-hidden`, and a closed token's
+  words stay in the page, visually hidden.
+- Literal letters are bright, pills dim grey; monochrome on true black.
 
-- Auto-spin in the xw, yz and xy planes (0.11, 0.05, 0.02 rad/s). Off under
-  `prefers-reduced-motion`.
-- Drag: horizontal turns the xw plane (cells swap inside and out), vertical tilts yz;
-  0.008 rad per pixel. Auto-spin resumes 6 s after the last touch.
-- Hover within 44 px of a label lights its cell. Click (under 5 px of movement) opens
-  a cell that has children (its label ends in `›`); a leaf is selected instead and its
-  line shows under the list; clicking it again, or on nothing, clears it.
-- Opening and closing play a 0.52 s zoom (the old tesseract grows and fades, the new
-  one grows in; reversed going back); instant under reduced motion. The rotation
-  carries over between levels.
-- Back: the `← parent` button above the list, Escape, or the browser's Back button.
-  The URL hash is the one source of the open path (`#/workflow`); unknown or leaf
-  names in it are dropped.
-- The list shows the open node's children in the tree's order and does the same with
-  mouse, keyboard focus and click (leaves get `aria-pressed`); focus moves to the
-  back button (or the first item) after a level change made from the list. The caption
-  is an `aria-live` region showing the open node's line, or the selected leaf's; a
-  selected project with a link gets `open ↗`.
-- Previews: while a project is hovered or focused (a cell, a level-list button or an
-  All projects entry) or selected, its screenshot (`preview` in `site/areas.js`, a
-  640 px WebP in `site/previews/`) shows greyscale in the canvas's upper left corner,
-  with its name. The All projects entry wins over the tesseract when both apply.
-- Labels keep apart by the widest label on the level (at least 84 px), so long project
-  names don't overlap side by side.
+## Previews
+
+- While a project on the page or in All projects is hovered or focused, its screenshot
+  (`preview` in `site/areas.js`, a 640 px WebP in `site/previews/`) shows greyscale,
+  fixed beside the column with its name. Only on screens at least 64rem wide, where there
+  is room beside the text.
+
+![A preview beside the page](img/home-preview.png)
 
 ## Skills page
 
-- `site/skills.html`, linked as **Skills** under the handle on the main page; the handle
-  links back. One text column, no tesseract.
+- `site/skills.html`, linked as **Skills** under the name on the main page; the name
+  links back. One text column.
 - Data in `site/skills.js`: groups (Languages, Graphics and systems, Tools) of skills,
   each with a line and `used`, the names of projects from `site/areas.js`. Each project
   links like the All projects list (live page, else GitHub). Tests check every named
@@ -80,7 +76,7 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 ## Languages
 
 - English, Español, Deutsch, Esperanto: a switch at the top right of every page (under
-  the handle on phones), each language named in itself; the chosen one is underlined.
+  the name on phones), each language named in itself; the chosen one is underlined.
 - Which shows first: `?lang=es|de|eo|en` in the URL (a link for a CV in that language),
   else the visitor's last choice (saved in `localStorage`), else the first of the
   browser's languages the site has (`es-AR` counts as Spanish), else English. Choosing
@@ -93,20 +89,20 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 - Translated: page text, titles, area and group names, every line, skills. Not
   translated: project names and the name `Thiago López Bello`. URL hashes stay English
   (`#/learning`), so links work in every language.
-- Switching redraws the page in place; on the main page the open level stays and a
-  selection clears.
+- Switching redraws the page in place; the home page is recompressed in the new language
+  and the tokens above the line open again (fast: the pace carries over).
 - Tests check every English text (found in the HTML, the data files and the scripts'
   `t('…')` calls) has a translation in each language, and that no translation is left
   over, so changing an English text fails until its translations follow.
 
-![The main page in Spanish](img/languages-es.png)
+![The home page in Spanish, on a phone](img/home-es-phone.png)
 
 ## Not yet
 
 - Private projects, hobby entries, a contact page, analytics: see the later tasks.
   Society, Research, Workflow, AI and Security have no public projects listed yet.
 
-## Previews
+## Making previews
 
 `tools/capture-previews.sh [slug...]` (Chromium and vips; run under `machine-guard run`)
 remakes them: a project with a `site` is shot as that page (1280×800, dark mode); a

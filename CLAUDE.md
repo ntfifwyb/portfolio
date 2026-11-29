@@ -1,9 +1,8 @@
 # portfolio
 
 The user's personal portfolio as a standalone website on their own domain, the link that
-goes on their CV. The concept is now the decompressor (everything starts squashed and unpacks
-as you read; the design is Unfurl with Huffman's speed-up, see `docs/DECISIONS.md` 2026-11-29). The live site still shows
-the old tesseract until the redesign ships.
+goes on their CV. The concept is the decompressor (everything starts squashed and unpacks
+as you read; the design is Unfurl with Huffman's speed-up, see `docs/DECISIONS.md` 2026-11-29).
 
 The spec is `docs/BRIEF.md`; decisions are in `docs/DECISIONS.md`. Read both before work.
 PR work follows **github-development-workflow** (self-merge allowed). The repo is public.
