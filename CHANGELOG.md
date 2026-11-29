@@ -5,6 +5,20 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-11-29
+
+### Added
+
+- Stats at the bottom of the home page, compressed like the rest: this site's size, load
+  time and requests to other sites, measured in your browser, then how it was made, in
+  all-time numbers from devstats (Claude Code sessions, pull requests, commits, lines,
+  local CI runs and more). Scrolled all the way down, the reading line slides down and
+  unfurls them; scrolling up slides it back.
+
+### Removed
+
+- The hint under the name and the caption under the Huffman tree.
+
 ## [0.11.0] - 2026-11-29
 
 ### Removed

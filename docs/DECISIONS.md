@@ -134,3 +134,12 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 ## 2026-11-29 (hobbies)
 
 - **Hobbies section?** Removed: no Hobbies page or link. Reason: user's choice, 2026-11-29. Supersedes the 2026-11-28 hobbies entries above.
+
+## 2026-11-29 (stats at the bottom)
+
+- **The hint under the name and the caption under the tree?** Removed. Reason: user's choice, 2026-11-29.
+- **Stats where?** In the blank room at the bottom of the page: first this site's (size, load time and so on), then devstats'; compressed, and unfurled by the reading line sliding down once the page is scrolled all the way down; scrolling up slides it back to its place. Reason: user's choice, 2026-11-29.
+- **Which site numbers?** Size as sent and file count, load time, requests to other sites, and the page's letters with what LZ77 made of them, measured in the visitor's browser after the load event. Decided by Claude, pending review.
+- **Which devstats numbers, and how do they get to a static site?** A snapshot file (`site/devstats.js`) written by `tools/devstats-snapshot.py`, refreshed by hand before a deploy; all machines, all time: Claude Code sessions, active hours, turns, output tokens, cache hit rate, PRs opened and merged, GitHub commits, lines added and removed, repos, local CI runs and pass rate, autopilot sessions, projects started. Left out: the API-equivalent $ figures and anything naming projects, handoffs or tasks. GitHub's counts include PRs and commits in private repos, as counts only. Reason: the repo and site are public; counts say nothing private. Decided by Claude, pending review.
+- **Do the stats open by scrolling too?** No: only while the line is down at the bottom, and they fold when it goes back up. Reason: the stats are taller than the room below the line, so by plain scrolling the top half would open before the slide. Decided by Claude, pending review.
+- **Layout?** Two columns (This site | How it was made) where there is room, one on phones; smaller type than the entries. Reason: it fits most of the stats in the room below the line. Decided by Claude, pending review.

@@ -2,11 +2,14 @@
 // Copy tokens (↶86·12: go back 86 letters, copy 12) open into their words once they
 // cross the fixed reading line, slowly at first and then faster; scrolling back up
 // folds them again. On wide screens the page's Huffman tree sits beside it, each opening
-// word lighting up its letters' paths. The plain list of every project sits below.
+// word lighting up its letters' paths. The plain list of every project sits below, and
+// under it the stats (site/stats.js), compressed too: scrolled all the way down, the
+// reading line slides down through them, and scrolling up slides it back.
 import { ROOT } from './areas.js';
 import { projects, linkOf, github } from './tree.js';
 import { pack } from './lz77.js';
-import { pageBlocks, wantOpen, gapAfter, READING_LINE } from './unfurl.js';
+import { pageBlocks, wantOpen, gapAfter, lineTarget, atBottom, slide, READING_LINE } from './unfurl.js';
+import { siteNumbers, statBlocks } from './stats.js';
 import { initLang, t } from './i18n.js';
 import { huffman, pathOf } from './huffman.js';
 
@@ -17,11 +20,21 @@ const shown = document.getElementById('shown');
 const total = document.getElementById('total');
 const side = document.getElementById('side');
 const canvas = side.querySelector('canvas');
+const stats = document.getElementById('stats');
+const lineEl = document.querySelector('.reading-line');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelector('.reading-line').style.top = `${READING_LINE * 100}%`;
 
-let refs = []; // per copy token: { el, len, open, queued }
-let literals = 0; // letters shown as themselves
+let refs = []; // per copy token, page then stats: { el, len, open, queued }
+let pageRefs = [];
+let pageRuns = []; // the page's texts: the stats' copies reach back into them
+let pageLetters = 0;
+let pageLiterals = 0;
+let literals = 0; // letters shown as themselves, page and stats
+let letters = 0;
+let site = null; // siteNumbers, once the page has loaded
+let lineY = innerHeight * READING_LINE; // where the reading line is now, px from the top
+let low = false; // scrolled all the way down: the line slides down to the stats' bottom
+let gliding = false;
 let queue = []; // tokens past the line, waiting for the decoder
 let opened = 0; // tokens opened this visit: sets the pace
 let nextAt = 0;
@@ -40,40 +53,78 @@ const el = (tag, cls, text) => {
 const link = (href, text) => Object.assign(el('a', '', text), { href, rel: 'noopener' });
 
 // A copy token: the pill, and its words, which screen readers always get.
-function token({ back, len, text }) {
+function token({ back, len, text }, into) {
   const e = el('span', 'ref');
   const pill = el('span', 'pill', `↶${back}·${len}`);
   pill.setAttribute('aria-hidden', 'true');
   e.append(pill, el('span', 'txt', text));
-  refs.push({ el: e, len, text, open: false, queued: false });
+  into.push({ el: e, len, text, open: false, queued: false });
   return e;
 }
 
-function render() {
-  const blocks = pageBlocks(ROOT, t, t('Thiago López Bello builds tools, courses, decks and engines, with AI running through all of it.'));
-  const runs = blocks.flatMap((b) => b.runs);
-  const packed = pack(runs.map((r) => r.text));
-  refs = [];
-  queue = [];
-  literals = 0;
+// Blocks of runs as elements, their copy tokens added to `into`; returns the letters
+// shown as themselves.
+function lay(blocks, packed, into) {
   let k = 0;
-  page.replaceChildren(...blocks.map((b) => {
+  let lit = 0;
+  const divs = blocks.map((b) => {
     const div = el('div', `blk ${b.kind}`);
     for (const run of b.runs) {
       const host = run.href ? link(run.href) : el('span');
       if (run.part) host.className = run.part;
       for (const tk of packed[k++]) {
-        if (typeof tk === 'string') literals += tk.length;
-        host.append(typeof tk === 'string' ? tk : token(tk));
+        if (typeof tk === 'string') lit += tk.length;
+        host.append(typeof tk === 'string' ? tk : token(tk, into));
       }
       div.append(host);
     }
     if (b.node?.preview) peek(div, b.node);
     return div;
-  }));
-  total.textContent = runs.reduce((n, r) => n + r.text.length, 0).toLocaleString(document.documentElement.lang);
-  tree = huffman(runs.map((r) => r.text).join(''));
+  });
+  return { divs, lit };
+}
+
+function render() {
+  const blocks = pageBlocks(ROOT, t, t('Thiago López Bello builds tools, courses, decks and engines, with AI running through all of it.'));
+  pageRuns = blocks.flatMap((b) => b.runs).map((r) => r.text);
+  pageRefs = [];
+  queue = [];
+  const { divs, lit } = lay(blocks, pack(pageRuns), pageRefs);
+  page.replaceChildren(...divs);
+  pageLiterals = lit;
+  pageLetters = pageRuns.reduce((n, r) => n + r.length, 0);
+  tree = huffman(pageRuns.join(''));
   glow.clear();
+  renderStats();
+}
+
+// The stats under the page, once it has loaded (its size and load time are known then).
+// LZ77 runs over the page and the stats together, so the stats copy from the page; the
+// page's own tokens come out the same, since a copy only reaches back.
+function renderStats() {
+  const statRefs = [];
+  let lit = 0;
+  let statLetters = 0;
+  if (site) {
+    const n = (x) => x.toLocaleString(document.documentElement.lang);
+    const blocks = statBlocks({ ...site, letters: pageLetters, literals: pageLiterals, copies: pageRefs.length }, t, n);
+    const runs = blocks.flatMap((b) => b.runs).map((r) => r.text);
+    const laid = lay(blocks, pack([...pageRuns, ...runs]).slice(pageRuns.length), statRefs);
+    statRefs.forEach((r) => { r.stat = true; });
+    const groups = []; // a column per heading, side by side where there is room
+    for (const [i, d] of laid.divs.entries()) {
+      if (!i || blocks[i].kind === 'area') groups.push(el('div', 'group'));
+      groups.at(-1).append(d);
+    }
+    stats.replaceChildren(...groups);
+    lit = laid.lit;
+    statLetters = runs.reduce((s, r) => s + r.length, 0);
+  }
+  refs = [...pageRefs, ...statRefs];
+  queue = queue.filter((r) => pageRefs.includes(r));
+  literals = pageLiterals + lit;
+  letters = pageLetters + statLetters;
+  total.textContent = letters.toLocaleString(document.documentElement.lang);
   update(true);
 }
 
@@ -81,11 +132,12 @@ function render() {
 // what went back below it. Reads every position first, then writes, so the browser
 // lays out once.
 function update(fold) {
-  const line = innerHeight * READING_LINE;
+  const line = lineY;
   const now = still.matches;
   const tops = refs.map((r) => r.el.getBoundingClientRect().top);
   refs.forEach((r, i) => {
-    const want = now || wantOpen(tops[i], line, r.open || r.queued);
+    // The stats only open while the line is down at the bottom, as it slides.
+    const want = now || ((low || !r.stat) && wantOpen(tops[i], line, r.open || r.queued));
     if (want && !r.open && !r.queued) {
       if (now) open(r);
       else { r.queued = true; queue.push(r); }
@@ -120,6 +172,7 @@ function decode(time) {
     nextAt += gapAfter(opened);
   }
   count();
+  glide(); // opened stats push their bottom down, and the low line follows
   if (queue.length) requestAnimationFrame(decode);
   else running = false;
 }
@@ -225,20 +278,61 @@ function listAll() {
   }
 }
 
+// The reading line glides toward its target (lineTarget) a frame at a time, opening and
+// (on the way up) folding tokens as it passes them, as scrolling does.
+function glide() {
+  if (gliding) return;
+  gliding = true;
+  let last = performance.now();
+  const step = (time) => {
+    const target = lineTarget({ height: innerHeight, low, statsBottom: stats.getBoundingClientRect().bottom });
+    const was = lineY;
+    lineY = still.matches ? target : slide(lineY, target, time - last);
+    last = time;
+    lineEl.style.top = `${lineY}px`;
+    if (lineY !== was) update(lineY < was);
+    if (lineY !== target) requestAnimationFrame(step);
+    else gliding = false;
+  };
+  requestAnimationFrame(step);
+}
+
+const bottom = () => atBottom(scrollY, innerHeight, document.documentElement.scrollHeight);
+
 addEventListener('scroll', () => {
-  update(scrollY < lastY); // fold only on the way back up, never from text reflowing
+  // Up, unless the page just got shorter under a reader at the bottom (opened words can
+  // be shorter than their pills) and the browser pulled the scroll back with it.
+  const up = scrollY < lastY && !bottom();
+  if (up) low = false; // scrolling up brings the line back to its place
+  else if (bottom()) low = true;
+  update(up); // fold only on the way back up, never from text reflowing
   lastY = scrollY;
+  glide();
 }, { passive: true });
 addEventListener('resize', () => {
   update(true);
   paint();
+  glide();
 });
+
+// The site's own numbers, once the load event is over (so its time is known).
+function measure() {
+  setTimeout(() => {
+    site = siteNumbers([...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')], location.origin);
+    renderStats();
+    if (bottom()) low = true;
+    glide();
+  });
+}
+if (document.readyState === 'complete') measure();
+else addEventListener('load', measure);
 
 initLang(() => {
   render();
   listAll();
   paint();
 });
+lineEl.style.top = `${lineY}px`;
 render();
 listAll();
 paint();
