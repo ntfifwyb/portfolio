@@ -3,7 +3,6 @@
 // no entry is left over, so a changed English text shows up as missing.
 export default {
   // Pages
-  'Thiago López Bello · portfolio': 'Thiago López Bello · Portfolio',
   'Projects, shown as a rotating tesseract: AI at the core, seven areas around it.': 'Projekte als rotierender Tesserakt: KI im Kern, sieben Bereiche darum herum.',
   'Skills': 'Fähigkeiten',
   'Hobbies': 'Hobbys',

@@ -5,6 +5,12 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-11-29
+
+### Changed
+
+- The home page's tab title is just the name, without "portfolio".
+
 ## [0.7.1] - 2026-11-29
 
 ### Changed
