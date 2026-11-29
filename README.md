@@ -1,8 +1,8 @@
 # Portfolio Website
 
 The user's personal portfolio as a standalone website on their own domain, the link that
-goes on their CV. Projects are shown as a rotating, recursive tesseract: AI is the inner
-cube, seven project areas are the other cells, and each cell opens into a tesseract of its own.
+goes on their CV. The live site shows projects as a rotating, recursive tesseract; it is
+being redesigned as a decompressor, where everything starts squashed and unpacks as you read.
 
 Live: <https://portfolio-website-3e6.pages.dev/>
 

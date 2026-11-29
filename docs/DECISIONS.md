@@ -7,7 +7,7 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **Relation to the GitHub profile README?** Separate project; the README stays as is. Reason: the README is "just for GitHub's profile"; this is the site for the CV.
 - **Main job of the site?** Projects, skills, contact, hobbies, blog, "...". Reason: user's list.
 - **Success criterion?** Live on the user's domain over HTTPS and linked from the CV. Reason: user's choice.
-- **Creative concept?** The tesseract (chosen over a globe, factory, decompressor and spider web). Reason: user's choice after narrowing from seven options.
+- **Creative concept?** The tesseract (chosen over a globe, factory, decompressor and spider web). Reason: user's choice after narrowing from seven options. *Superseded 2026-11-29: the decompressor.*
 - **How does it hold growing categories?** Recursive: 8 top cells, AI is the inner cube; opening a cell zooms into a tesseract of its own (groups, then projects). Reason: user's choice; "keep it a tesseract, even if the categories grow".
 - **Time as the 4th axis?** Yes (rotating through w shows the portfolio at past dates), but Later, not MVP. Reason: user's choice.
 - **Outer cube?** A project area: all 7 non-AI cells are project areas; skills, hobbies, blog and contact live on normal pages. Reason: user's choice.
@@ -92,3 +92,10 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **What isn't translated?** Project names (they are repo and product names), the handle, and URL hashes (kept English so shared links work in every language). Workflow's Backlog, Handoff and Autopilot keep their English names too, as the names of the tools. Decided by Claude, pending review.
 - **Esperanto for AI?** "AI" (as used in Esperanto, *artefarita inteligenteco*). Spanish "IA", German "KI". Decided by Claude, pending review.
 - **Repo renamed to `portfolio` (2026-11-29, user).** The GitHub repo and local folder are now `portfolio`. The Cloudflare Pages project stays `portfolio-website`: Pages projects can't be renamed, and a new one would change the live URL (`portfolio-website-3e6.pages.dev`). Decided by Claude, pending review.
+
+## 2026-11-29
+
+- **Creative concept?** The decompressor: everything starts squashed (the `cmprssd` / `ntfifwyb` style) and decompresses as the visitor reads; the whole site stays a few KB. The tesseract is out. Reason: user's choice after comparing prototypes of the decompressor, factory and spider web; the tesseract "is something difficult to wrap your head around".
+- **Which decompressor design?** Not chosen yet. The next session makes about five distinct design directions as prototypes for the user to pick from. Reason: user's choice ("just not this template").
+- **What was tried and turned down?** An archive listing (`tar -tv` style rows, vowels and spaces dropped, rows inflating on scroll or hover, a bytes-inflated meter) with three moving extras: a swarm of the missing vowels flying into place, an inchworm crawling the row lines, and the whole page breathing. The user rejected the listing as the template and all three extras. Reason: user's feedback, 2026-11-29.
+- **What about the tesseract-specific decisions above** (recursion, time axis, rotation, outer cube, hand-written 4D)? They lapse with the tesseract. The 7 areas, plain project list, monochrome on true black, previews, languages, hosting and the other site-wide choices stand until the new design says otherwise. Reason: they don't depend on the concept. Decided by Claude, pending review.
