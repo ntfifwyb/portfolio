@@ -4,32 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thiago López Bello</title>
-  <meta name="description" data-i18n-attr="content" content="Projects, shown as a rotating tesseract: AI at the core, seven areas around it.">
+  <meta name="description" data-i18n-attr="content" content="Projects, shown as this page's own compressed form, which unfurls as you read.">
   <meta name="color-scheme" content="dark">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
   <header>
     <h1>Thiago López Bello</h1>
     <div id="langs" class="langs" role="group" aria-label="Language" data-i18n-attr="aria-label"></div>
     <p class="pages"><a href="skills.html" data-i18n>Skills</a> · <a href="hobbies.html" data-i18n>Hobbies</a></p>
-    <p data-i18n>Projects as a tesseract. Drag to turn it through four dimensions; click a cell to open it.</p>
+    <p data-i18n>This page arrives compressed: letters, plus copy tokens like ↶86·12 (go back 86 letters, copy 12). Scroll, and each token that crosses the dashed reading line opens into its words.</p>
   </header>
   <main>
-    <div class="stage">
-      <canvas id="tesseract" data-i18n-attr="aria-label" aria-label="A rotating tesseract; each of its eight cells is a project area. The same areas, and every project, are listed beside it."></canvas>
-      <figure id="preview" hidden><img alt=""><figcaption></figcaption></figure>
-    </div>
-    <nav aria-label="Project areas" data-i18n-attr="aria-label">
-      <button type="button" id="back" hidden></button>
-      <ol id="areas"></ol>
-      <p id="caption" aria-live="polite"></p>
-      <section aria-labelledby="all-title">
-        <h2 id="all-title" data-i18n>All projects</h2>
-        <div id="all"></div>
-      </section>
-    </nav>
+    <div class="bar"><span><b id="shown">0</b> <span data-i18n>of</span> <b id="total">0</b> <span data-i18n>letters unfurled</span></span> <button type="button" id="unfurl"></button></div>
+    <div id="page"></div>
+    <details class="all"><summary data-i18n>All projects</summary><div id="all"></div></details>
   </main>
+  <figure id="preview" hidden><img alt=""><figcaption></figcaption></figure>
+  <div class="reading-line" aria-hidden="true"><span data-i18n>reading line</span></div>
   <footer data-i18n>Code MIT · texts and images all rights reserved</footer>
   <script type="module" src="main.js"></script>
 </body>

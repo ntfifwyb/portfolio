@@ -5,6 +5,22 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-11-29
+
+### Changed
+
+- The home page is now a decompressor instead of the tesseract: every area, group and
+  project is shown as the page's own LZ77-compressed form, letters plus copy tokens
+  (`↶86·12`: go back 86 letters, copy 12). Tokens open into their words as they cross the
+  dashed reading line, slowly at first and then faster; scrolling back up folds them.
+  **Unfurl everything** opens it all at once, and reduced motion starts it open.
+- Project previews show beside the text on wide screens, on hover or keyboard focus.
+- The full project list is folded under **All projects** below the page.
+
+### Removed
+
+- The rotating tesseract, its drag and zoom, and `#/area` links into it.
+
 ## [0.7.2] - 2026-11-29
 
 ### Changed
