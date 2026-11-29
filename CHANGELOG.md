@@ -5,6 +5,12 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-29
+
+### Removed
+
+- The Hobbies page and its link on the home page.
+
 ## [0.10.0] - 2026-11-29
 
 ### Added

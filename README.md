@@ -6,7 +6,7 @@ unfurls as you read.
 
 Live: <https://portfolio-website-3e6.pages.dev/>
 
-Status: the decompressor with its Huffman tree beside it, every public project, a project list, previews, skills, hobbies and contact pages, in English, Spanish, German and Esperanto (v0.10.0). Spec: [docs/BRIEF.md](docs/BRIEF.md);
+Status: the decompressor with its Huffman tree beside it, every public project, a project list, previews, skills and contact pages, in English, Spanish, German and Esperanto (v0.11.0). Spec: [docs/BRIEF.md](docs/BRIEF.md);
 what it does: [docs/PRODUCT.md](docs/PRODUCT.md).
 
 ## Run
