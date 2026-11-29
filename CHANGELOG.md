@@ -5,6 +5,19 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-29
+
+### Added
+
+- On wide screens, the empty space right of the page now shows the page's own Huffman
+  tree, built from its letter counts; each word that unfurls lights up its letters' paths.
+  Hovering a project covers it with the project's preview, now larger.
+
+### Removed
+
+- The **Unfurl everything** button: scrolling is the way through (reduced motion still
+  starts the page open).
+
 ## [0.8.0] - 2026-11-29
 
 ### Changed

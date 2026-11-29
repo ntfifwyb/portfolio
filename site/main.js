@@ -1,19 +1,22 @@
 // The home page: every area, group and project, shown as its own LZ77-compressed form.
 // Copy tokens (↶86·12: go back 86 letters, copy 12) open into their words once they
 // cross the fixed reading line, slowly at first and then faster; scrolling back up
-// folds them again. The plain list of every project sits below.
+// folds them again. On wide screens the page's Huffman tree sits beside it, each opening
+// word lighting up its letters' paths. The plain list of every project sits below.
 import { ROOT } from './areas.js';
 import { projects, linkOf, github } from './tree.js';
 import { pack } from './lz77.js';
 import { pageBlocks, wantOpen, gapAfter, READING_LINE } from './unfurl.js';
 import { initLang, t } from './i18n.js';
+import { huffman, pathOf } from './huffman.js';
 
 const page = document.getElementById('page');
 const all = document.getElementById('all');
 const preview = document.getElementById('preview');
 const shown = document.getElementById('shown');
 const total = document.getElementById('total');
-const toggle = document.getElementById('unfurl');
+const side = document.getElementById('side');
+const canvas = side.querySelector('canvas');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelector('.reading-line').style.top = `${READING_LINE * 100}%`;
 
@@ -23,7 +26,9 @@ let queue = []; // tokens past the line, waiting for the decoder
 let opened = 0; // tokens opened this visit: sets the pace
 let nextAt = 0;
 let running = false;
-let forced = false; // "Unfurl everything"
+let tree = null; // the page's Huffman tree
+const glow = new Map(); // tree node -> brightness, 1 when lit, fading to 0
+let drawing = false;
 let lastY = scrollY;
 
 const el = (tag, cls, text) => {
@@ -40,7 +45,7 @@ function token({ back, len, text }) {
   const pill = el('span', 'pill', `↶${back}·${len}`);
   pill.setAttribute('aria-hidden', 'true');
   e.append(pill, el('span', 'txt', text));
-  refs.push({ el: e, len, open: false, queued: false });
+  refs.push({ el: e, len, text, open: false, queued: false });
   return e;
 }
 
@@ -67,7 +72,8 @@ function render() {
     return div;
   }));
   total.textContent = runs.reduce((n, r) => n + r.text.length, 0).toLocaleString(document.documentElement.lang);
-  toggle.textContent = forced ? t('Fold it back up') : t('Unfurl everything');
+  tree = huffman(runs.map((r) => r.text).join(''));
+  glow.clear();
   update(true);
 }
 
@@ -76,7 +82,7 @@ function render() {
 // lays out once.
 function update(fold) {
   const line = innerHeight * READING_LINE;
-  const now = forced || still.matches;
+  const now = still.matches;
   const tops = refs.map((r) => r.el.getBoundingClientRect().top);
   refs.forEach((r, i) => {
     const want = now || wantOpen(tops[i], line, r.open || r.queued);
@@ -102,6 +108,8 @@ function open(r) {
   r.queued = false;
   opened++;
   r.el.classList.add('open');
+  if (!still.matches) for (const ch of r.text) for (const n of pathOf(tree, ch)) glow.set(n, 1);
+  paint();
 }
 
 function decode(time) {
@@ -121,9 +129,66 @@ function count() {
   shown.textContent = n.toLocaleString(document.documentElement.lang);
 }
 
-// A project's screenshot beside the column while it is hovered or focused.
+// The tree, root at the top, leaves along the bottom with their letters where there is
+// room (and while lit). Redrawn every frame only while something is still fading.
+function paint() {
+  if (!drawing && tree?.root && side.offsetWidth) {
+    drawing = true;
+    requestAnimationFrame(draw);
+  }
+}
+
+function draw() {
+  drawing = false;
+  const dpr = devicePixelRatio || 1;
+  const W = canvas.clientWidth;
+  const H = canvas.clientHeight;
+  if (canvas.width !== Math.round(W * dpr)) canvas.width = Math.round(W * dpr);
+  if (canvas.height !== Math.round(H * dpr)) canvas.height = Math.round(H * dpr);
+  const g = canvas.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  const at = (n) => [8 + n.x * (W - 16), 6 + (n.d / Math.max(1, tree.depth)) * (H - 28)];
+  const shade = (v, base) => (v > 0.02 ? `rgba(230,230,230,${base + v * (1 - base)})` : null);
+  g.lineWidth = 1;
+  for (const n of tree.nodes) {
+    if (n.ch !== undefined) continue;
+    const [a, b] = at(n);
+    for (const k of [n.l, n.r]) {
+      const [c, d] = at(k);
+      g.strokeStyle = shade(glow.get(k) ?? 0, 0.15) ?? '#262626';
+      g.beginPath();
+      g.moveTo(a, b);
+      g.lineTo(c, b + (d - b) * 0.35);
+      g.lineTo(c, d);
+      g.stroke();
+    }
+  }
+  const leaves = tree.nodes.filter((n) => n.ch !== undefined);
+  const roomy = W / leaves.length > 9;
+  g.textAlign = 'center';
+  g.textBaseline = 'top';
+  for (const n of leaves) {
+    const [x, y] = at(n);
+    const v = glow.get(n) ?? 0;
+    g.fillStyle = shade(v, 0.35) ?? '#5a5a5a';
+    g.fillRect(x - 1.5, y - 1.5, 3, 3);
+    if (roomy || v > 0.3) {
+      g.font = `${v > 0.3 ? 13 : 10}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      g.fillText(n.ch === ' ' ? '␣' : n.ch, x, y + 4);
+    }
+  }
+  for (const [n, v] of glow) {
+    if (v > 0.02) glow.set(n, v - 0.02);
+    else glow.delete(n);
+  }
+  if (glow.size) paint();
+}
+
+// A project's screenshot over the tree while it is hovered or focused.
 function showPreview(node) {
   preview.hidden = !node;
+  side.classList.toggle('peek', !!node);
   if (!node) return;
   preview.querySelector('img').src = node.preview;
   preview.querySelector('figcaption').textContent = node.name;
@@ -160,20 +225,20 @@ function listAll() {
   }
 }
 
-toggle.addEventListener('click', () => {
-  forced = !forced;
-  toggle.textContent = forced ? t('Fold it back up') : t('Unfurl everything');
-  update(true);
-});
 addEventListener('scroll', () => {
   update(scrollY < lastY); // fold only on the way back up, never from text reflowing
   lastY = scrollY;
 }, { passive: true });
-addEventListener('resize', () => update(true));
+addEventListener('resize', () => {
+  update(true);
+  paint();
+});
 
 initLang(() => {
   render();
   listAll();
+  paint();
 });
 render();
 listAll();
+paint();
