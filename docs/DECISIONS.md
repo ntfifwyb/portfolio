@@ -149,3 +149,8 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **Real-time devstats?** Not live (the numbers exist only on the user's machines): a timer refreshes the snapshot and redeploys when the numbers change. Reason: user's choice, 2026-11-29, over a Worker and KV endpoint every machine writes to. Supersedes "refreshed by hand before a deploy" above.
 - **Where is the timer set up?** By claude-toolkit's `./install`, on every machine with this repo cloned, so the next development machine gets it with the rest of the setup. Reason: user's choice, 2026-11-29 (the setup is moving to another machine).
 - **How often, and from what?** Every 2 hours, from `origin/main` (never the working tree), deploying only when a count went up and none is lower than live; a machine that is behind leaves it to the fresher one. Reason: Pages' free plan has a monthly deploy cap, and two machines must not overwrite each other's fresher numbers. Decided by Claude, pending review.
+
+## 2026-11-29 (contact in the header)
+
+- **Contact page?** Removed: the GitHub and LinkedIn links take the Contact link's place in the home page header (`Skills · GitHub · LinkedIn`). Reason: user's choice, 2026-11-29. Supersedes "Page or footer? Both" above.
+- **Footers?** Keep GitHub and LinkedIn, drop the Contact link. Decided by Claude, pending review.

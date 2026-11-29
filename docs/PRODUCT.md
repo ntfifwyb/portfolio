@@ -6,7 +6,7 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 
 - Static site in `site/` (HTML, CSS, ES modules; no build step, no web fonts), served by
   Cloudflare Pages.
-- Header (name, Skills and Contact links), a sticky bar (`N of M letters unfurled`, the
+- Header (name; Skills, GitHub and LinkedIn links), a sticky bar (`N of M letters unfurled`, the
   stats included once they are in), the page itself in one column, the plain **All
   projects** list (folded in a `<details>`), the stats, and a footer (GitHub and LinkedIn links, a licence line). On screens at least 64rem wide, a fixed side panel
   right of the column holds the Huffman tree, or a preview while a project is hovered.
@@ -111,12 +111,9 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 
 ## Contact
 
-- `site/contact.html`, linked as **Contact** after Skills on the main page: GitHub
-  (`github.com/ntfifwyb`) and LinkedIn (`linkedin.com/in/thiagolopezbello`), static
-  HTML. Every page's footer repeats both links (`rel="me"`). No email yet: it comes with
-  the domain's own address.
-
-![Contact page](img/contact-page.png)
+- GitHub (`github.com/ntfifwyb`) and LinkedIn (`linkedin.com/in/thiagolopezbello`) links
+  after Skills in the home page header, and in every page's footer (`rel="me"`). No
+  contact page. No email yet: it comes with the domain's own address.
 
 ## Languages
 

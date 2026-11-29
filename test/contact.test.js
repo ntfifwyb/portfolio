@@ -1,5 +1,5 @@
-// Contact links: a Contact page linked from the home page, and the same GitHub and
-// LinkedIn links in every page's footer. Only https links, and no email until the
+// Contact links: GitHub and LinkedIn in the home page header beside Skills, and in
+// every page's footer. Only https links, and no email until the
 // domain's address exists.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,21 +11,13 @@ const pages = readdirSync(siteDir).filter((n) => n.endsWith('.html'));
 const GITHUB = 'https://github.com/ntfifwyb';
 const LINKEDIN = 'https://www.linkedin.com/in/thiagolopezbello';
 
-test('the home page links to the contact page beside skills', () => {
-  assert.match(read('index.html'), /<a href="skills\.html" data-i18n>Skills<\/a> · <a href="contact\.html" data-i18n>Contact<\/a><\/p>/);
-});
-
-test('the contact page lists GitHub and LinkedIn, links home and draws the language switch', () => {
-  const html = read('contact.html');
-  assert.match(html, /<h1><a href="\.\/">Thiago López Bello<\/a><\/h1>/);
-  assert.match(html, new RegExp(`<dt>GitHub</dt>\\s*<dd><a href="${GITHUB}" rel="me">github\\.com/ntfifwyb</a></dd>`));
-  assert.match(html, new RegExp(`<dt>LinkedIn</dt>\\s*<dd><a href="${LINKEDIN}" rel="me">linkedin\\.com/in/thiagolopezbello</a></dd>`));
-  assert.match(html, /<script type="module" src="contact-page\.js"><\/script>/);
-  assert.match(read('contact-page.js'), /initLang\(/);
+test('the home page header has Skills, then GitHub and LinkedIn; no contact page', () => {
+  assert.match(read('index.html'), new RegExp(`<p class="pages"><a href="skills\\.html" data-i18n>Skills</a> · <a href="${GITHUB}" rel="me">GitHub</a> · <a href="${LINKEDIN}" rel="me">LinkedIn</a></p>`));
+  for (const f of pages) assert.doesNotMatch(read(f), /contact\.html/, f);
 });
 
 test('every page footer has the GitHub and LinkedIn links', () => {
-  assert.deepEqual(pages.sort(), ['contact.html', 'index.html', 'skills.html']);
+  assert.deepEqual(pages.sort(), ['index.html', 'skills.html']);
   for (const f of pages) {
     const footer = read(f).match(/<footer>([\s\S]*?)<\/footer>/)?.[1] ?? '';
     assert.ok(footer.includes(`<a href="${GITHUB}" rel="me">GitHub</a>`), f);

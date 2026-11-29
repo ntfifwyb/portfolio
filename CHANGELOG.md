@@ -5,6 +5,17 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-29
+
+### Changed
+
+- The home page header links GitHub and LinkedIn directly, after Skills, where the
+  Contact link was.
+
+### Removed
+
+- The Contact page and the Contact links to it.
+
 ## [0.13.0] - 2026-11-29
 
 ### Added

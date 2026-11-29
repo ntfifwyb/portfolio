@@ -50,7 +50,7 @@ const source = sourceTexts();
 
 test('the source texts are found: pages, tree, skills, script strings', () => {
   for (const s of ['All projects', 'Language', 'Learning', 'Coming soon.', 'Vulkan', 'This site', 'Projects started', 'reading line', 'in',
-    'Code MIT · texts and images all rights reserved', 'Contact · Thiago López Bello']) {
+    'Code MIT · texts and images all rights reserved']) {
     assert.ok(source.has(s), s);
   }
   assert.ok(!source.has('anki-setup'), 'project names stay untranslated');
@@ -88,7 +88,7 @@ test('translate falls back to the English for texts without an entry', () => {
 });
 
 test('every page has the language switch and loads a script that draws it', () => {
-  for (const [f, js] of [['index.html', 'main.js'], ['skills.html', 'skills-page.js'], ['contact.html', 'contact-page.js']]) {
+  for (const [f, js] of [['index.html', 'main.js'], ['skills.html', 'skills-page.js']]) {
     assert.match(read(f), /<div id="langs" class="langs" role="group" aria-label="Language" data-i18n-attr="aria-label"><\/div>/, f);
     assert.match(read(js), /initLang\(/, js);
   }
