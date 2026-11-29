@@ -124,3 +124,9 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 ## 2026-11-29 (translations)
 
 - **Are the Spanish, German and Esperanto texts final?** Yes: the user approved Claude's drafts in `site/lang/{es,de,eo}.js` as they stand. Reason: user's choice, 2026-11-29. New English text still gets Claude's drafts and the user's review.
+
+## 2026-11-29 (contact)
+
+- **Which contact links?** GitHub and LinkedIn now; the email waits for the domain's own address. Reason: user's choice, 2026-11-29.
+- **Page or footer?** Both: a Contact page and the links in every footer. Reason: user's choice, 2026-11-29.
+- **Contact page wording and form?** "Contact: where to find me online."; the links show their address (`github.com/ntfifwyb`), with `rel="me"`; the page is static HTML, so it works without JavaScript. The footer leaves out the Contact link on the Contact page itself. Decided by Claude, pending review.

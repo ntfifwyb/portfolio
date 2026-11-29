@@ -24,6 +24,10 @@ export default {
   'What I do away from the projects.': 'Kion mi faras ekster la projektoj.',
   'Hobbies: what I do away from the projects.': 'Ŝatokupoj: kion mi faras ekster la projektoj.',
   'Nothing here yet.': 'Ankoraŭ nenio ĉi tie.',
+  'Contact': 'Kontakto',
+  'Contact · Thiago López Bello': 'Kontakto · Thiago López Bello',
+  'Where to find me online.': 'Kie trovi min enrete.',
+  'Contact: where to find me online.': 'Kontakto: kie trovi min enrete.',
 
   // Areas and groups (areas.js)
   'All areas': 'Ĉiuj kampoj',
