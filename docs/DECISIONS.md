@@ -120,3 +120,7 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **What does the tree show?** The real Huffman tree of the page's letter counts in the current language, as DEFLATE codes LZ77's output; each opening token lights up its letters' paths, fading in ~0.8 s. No bit stream, walking light or bit counters from the prototype. Reason: keeps it tied to what the page does without adding the noise the user turned down. Decided by Claude, pending review.
 - **Where does the reading line end?** At the column on wide screens, so it doesn't cut through the tree. Decided by Claude, pending review.
 - **Preview size?** It fills the panel's width, up to 40rem (was 22rem). Reason: the side "becomes the preview". Decided by Claude, pending review.
+
+## 2026-11-29 (translations)
+
+- **Are the Spanish, German and Esperanto texts final?** Yes: the user approved Claude's drafts in `site/lang/{es,de,eo}.js` as they stand. Reason: user's choice, 2026-11-29. New English text still gets Claude's drafts and the user's review.
