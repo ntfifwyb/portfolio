@@ -3,6 +3,12 @@
 All notable changes to this project are documented here, following
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The repository is now `ntfifwyb/portfolio` (was `portfolio-website`); the live URL is unchanged.
+
 ## [0.7.0] - 2026-11-28
 
 ### Added

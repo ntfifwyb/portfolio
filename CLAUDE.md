@@ -1,4 +1,4 @@
-# portfolio-website
+# portfolio
 
 The user's personal portfolio as a standalone website on their own domain, the link that
 goes on their CV. Projects are shown as a rotating, recursive tesseract (hand-written 4D

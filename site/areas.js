@@ -53,7 +53,7 @@ export const AREAS = [
         children: [
           { name: 'screen-lighting-control', blurb: 'A tiny Windows dimmer with colour temperature.', repo: 'verticillum/screen-lighting-control', preview: 'previews/screen-lighting-control.webp' },
           { name: 'project-backlog', blurb: 'Projects not started yet, one brief each.', repo: 'ntfifwyb/project-backlog', preview: 'previews/project-backlog.webp' },
-          { name: 'portfolio-website', blurb: 'This site: a hand-written 4D tesseract.', repo: 'ntfifwyb/portfolio-website', preview: 'previews/portfolio-website.webp' },
+          { name: 'portfolio', blurb: 'This site: a hand-written 4D tesseract.', repo: 'ntfifwyb/portfolio', preview: 'previews/portfolio.webp' },
         ],
       },
       {
