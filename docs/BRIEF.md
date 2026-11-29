@@ -106,8 +106,8 @@ to put on a CV.
 
 ## Open questions *
 
-- Which decompressor design? The next session prototypes about five directions to choose from.
-
+- [x] Which decompressor design? → Unfurl, with Huffman's slow-then-fast speed (user,
+      2026-11-29; see `docs/DECISIONS.md`).
 - [x] Main job of the site? → Projects, skills, contact, hobbies, blog, "..." (more than a
       project showcase).
 - [x] Success criterion? → Live on the domain and linked from the CV.
