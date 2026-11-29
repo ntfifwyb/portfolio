@@ -94,7 +94,7 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
   browser's languages the site has (`es-AR` counts as Spanish), else English. Choosing
   drops `?lang=` from the URL, so the saved choice rules from then on.
 - English is the source. `site/lang/<code>.js` maps each English text to its
-  translation: Claude's drafts, pending the user's review. Static text in the HTML is
+  translation: Claude's drafts, approved by the user (2026-11-29). Static text in the HTML is
   marked `data-i18n` (its text) or `data-i18n-attr` (attributes such as `aria-label`
   and the meta description); scripts translate with `t()` from `site/i18n.js`. Without
   JavaScript the pages stay in English.
