@@ -39,7 +39,7 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **What does dragging do?** Horizontal turns the xw plane (cells pass between inside and outside, the 4D part); vertical tilts yz. Reason: one gesture shows the fourth dimension, the other a familiar 3D tilt. Decided by Claude, pending review.
 - **Does the auto-spin come back after a drag?** Yes, 6 s after the last touch; never under reduced motion. Reason: the brief says "until touched"; resuming keeps the page alive for the next visitor action. Decided by Claude, pending review.
 - **What does clicking a cell do before recursive zoom exists?** Selects it and shows the area's one-line description. Reason: recursive zoom is its own later task. Decided by Claude, pending review.
-- **Site title?** The handle `ntfifwyb` until the user picks a name to show. Reason: the repo is public and no real name was given for it. Decided by Claude, pending review.
+- **Site title?** The user's name, `Thiago López Bello` (acute accent on the ó). Reason: it's the CV link, so it should show the name, not the handle. Decided by the user, 2026-11-29.
 - **Area list now?** Yes, the 8 areas beside the tesseract (the full project list comes later). Reason: an accessible way to the same cells from day one. Decided by Claude, pending review.
 - **Release process?** `CHANGELOG.md` plus a `vX.Y.Z` git tag and GitHub Release per shipped change; no `package.json`, as the site has no build or dependencies. Reason: smallest process that gives versions. Decided by Claude, pending review.
 

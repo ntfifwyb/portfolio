@@ -14,7 +14,7 @@ test('the main page links to the hobbies page beside skills', () => {
 test('the hobbies page has its empty state, links home and loads its module', () => {
   const html = read('hobbies.html');
   assert.match(html, /<p class="empty" data-i18n>Nothing here yet\.<\/p>/);
-  assert.match(html, /<h1><a href="\.\/">ntfifwyb<\/a><\/h1>/);
+  assert.match(html, /<h1><a href="\.\/">Thiago López Bello<\/a><\/h1>/);
   assert.match(html, /<script type="module" src="hobbies-page\.js"><\/script>/);
 });
 

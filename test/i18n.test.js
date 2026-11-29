@@ -55,7 +55,7 @@ const source = sourceTexts();
 
 test('the source texts are found: pages, tree, skills, script strings', () => {
   for (const s of ['All projects', 'Nothing here yet.', 'Language', 'Learning', 'Coming soon.', 'Vulkan', 'open ↗', 'in',
-    'Code MIT · texts and images all rights reserved', 'Hobbies · ntfifwyb']) {
+    'Code MIT · texts and images all rights reserved', 'Hobbies · Thiago López Bello']) {
     assert.ok(source.has(s), s);
   }
   assert.ok(!source.has('anki-setup'), 'project names stay untranslated');
