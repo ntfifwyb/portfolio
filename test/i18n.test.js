@@ -6,7 +6,6 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { LANGS, TEXTS, pickLang, translate } from '../site/i18n.js';
 import { ROOT } from '../site/areas.js';
 import { SKILLS } from '../site/skills.js';
-import { HOBBIES } from '../site/hobbies.js';
 import { projects } from '../site/tree.js';
 
 const siteDir = new URL('../site/', import.meta.url);
@@ -27,10 +26,6 @@ function sourceTexts() {
   for (const g of SKILLS) {
     out.add(g.name);
     for (const s of g.items) out.add(s.name).add(s.line);
-  }
-  for (const h of HOBBIES) {
-    out.add(h.name).add(h.line);
-    for (const l of h.links ?? []) out.add(l.label);
   }
   // Static text marked in the HTML: an element's own text, and named attributes.
   for (const f of readdirSync(siteDir).filter((n) => n.endsWith('.html'))) {
@@ -54,8 +49,8 @@ function sourceTexts() {
 const source = sourceTexts();
 
 test('the source texts are found: pages, tree, skills, script strings', () => {
-  for (const s of ['All projects', 'Nothing here yet.', 'Language', 'Learning', 'Coming soon.', 'Vulkan', "This page's Huffman tree, from its own letter counts: common letters sit near the top on short codes, rare ones deep. Each word that unfurls lights up its letters' paths.", 'reading line', 'in',
-    'Code MIT · texts and images all rights reserved', 'Hobbies · Thiago López Bello']) {
+  for (const s of ['All projects', 'Language', 'Learning', 'Coming soon.', 'Vulkan', "This page's Huffman tree, from its own letter counts: common letters sit near the top on short codes, rare ones deep. Each word that unfurls lights up its letters' paths.", 'reading line', 'in',
+    'Code MIT · texts and images all rights reserved', 'Contact · Thiago López Bello']) {
     assert.ok(source.has(s), s);
   }
   assert.ok(!source.has('anki-setup'), 'project names stay untranslated');
@@ -93,7 +88,7 @@ test('translate falls back to the English for texts without an entry', () => {
 });
 
 test('every page has the language switch and loads a script that draws it', () => {
-  for (const [f, js] of [['index.html', 'main.js'], ['skills.html', 'skills-page.js'], ['hobbies.html', 'hobbies-page.js'], ['contact.html', 'contact-page.js']]) {
+  for (const [f, js] of [['index.html', 'main.js'], ['skills.html', 'skills-page.js'], ['contact.html', 'contact-page.js']]) {
     assert.match(read(f), /<div id="langs" class="langs" role="group" aria-label="Language" data-i18n-attr="aria-label"><\/div>/, f);
     assert.match(read(js), /initLang\(/, js);
   }

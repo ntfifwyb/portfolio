@@ -41,13 +41,13 @@ to put on a CV.
 ### Must (MVP)
 
 - A website served on the user's own domain.
-- Sections the user listed: projects, skills, contact, hobbies, blog, "..." (blog is
-  Later; list not final).
+- Sections the user listed: projects, skills, contact, blog, "..." (blog is Later; list
+  not final). Hobbies dropped (user, 2026-11-29).
 - Projects shown as a decompressor: everything starts squashed and decompresses as the
   visitor reads; the whole site stays a few KB (user, 2026-11-29; replaced the tesseract).
   The design: Unfurl with Huffman's speed-up (built in v0.8.0).
 - A plain text list of all projects.
-- Pages for skills, hobbies, contact.
+- Pages for skills, contact.
 - Hover previews (screenshot, video) for every project.
 - Four languages (English, Spanish, German, Esperanto) with a language switch.
 - Cloudflare Web Analytics.
@@ -97,8 +97,7 @@ to put on a CV.
   English is the source; Claude drafts the translations and the user reviews them.
 - Domain: the site goes live on the free *.pages.dev URL first; the user buys a domain
   before it goes on the CV (the first session suggests names).
-- Skills: Claude drafts them from the repos' stacks; the user edits. Hobbies come from
-  the user (the skills option said "Hobbies still from you").
+- Skills: Claude drafts them from the repos' stacks; the user edits.
 - Licence: MIT for the code; texts, screenshots and videos all rights reserved.
 - Project data: one hand-edited file (areas, projects, dates, previews).
 - The tesseract is hand-written: plain JS doing the 4D rotation and projection, no 3D

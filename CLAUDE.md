@@ -15,8 +15,8 @@ Deploy target: Cloudflare Pages (`*.pages.dev` until the user buys a domain).
 - If `npx wrangler whoami` says not authenticated, don't stop: finish and merge the code,
   then put `- [needs the user to run wrangler login] deploy to *.pages.dev` in the later
   file and take the next task.
-- No contact links (email, LinkedIn) yet: the user will be asked later. Hobbies page is
-  structure only until the user gives hobbies.
+- No email yet: it comes with the domain's own address. No hobbies section (user,
+  2026-11-29).
 - Previews: capture public projects headlessly (public pages, public repos); private or
   desktop projects wait for the user's screenshots and videos.
 

@@ -29,7 +29,7 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **Repo visibility?** Public from the start. Reason: user's choice at project start.
 - **May autopilot deploy unattended?** Yes, to `*.pages.dev` only; a real domain waits for the user. Reason: user's choice when preparing for autopilot.
 - **Contact links?** None for now; ask the user later. Reason: user's answer ("Don't use them for now. Ask for later.").
-- **Hobbies?** Given later; the page waits as structure only. Reason: user's choice.
+- **Hobbies?** Given later; the page waits as structure only. Reason: user's choice. *Removed 2026-11-29.*
 - **Previews?** Autopilot captures public projects headlessly; private and desktop ones wait for the user. Reason: user's choice.
 
 ## 2026-11-28 (first build; decided by Claude, pending review)
@@ -130,3 +130,7 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **Which contact links?** GitHub and LinkedIn now; the email waits for the domain's own address. Reason: user's choice, 2026-11-29.
 - **Page or footer?** Both: a Contact page and the links in every footer. Reason: user's choice, 2026-11-29.
 - **Contact page wording and form?** "Contact: where to find me online."; the links show their address (`github.com/ntfifwyb`), with `rel="me"`; the page is static HTML, so it works without JavaScript. The footer leaves out the Contact link on the Contact page itself. Decided by Claude, pending review.
+
+## 2026-11-29 (hobbies)
+
+- **Hobbies section?** Removed: no Hobbies page or link. Reason: user's choice, 2026-11-29. Supersedes the 2026-11-28 hobbies entries above.
