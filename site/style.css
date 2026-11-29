@@ -124,7 +124,7 @@ details.all summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; lett
 @media (max-width: 64rem) { #side { display: none; } }
 @media (min-width: 64.01rem) { .reading-line { right: auto; width: 47.5rem; } }
 
-/* Plain text pages (skills, contact). */
+/* Plain text pages (skills). */
 body.page main { max-width: 44rem; }
 body.page section { padding-top: 1rem; border-top: 1px solid var(--line); margin-top: 1rem; }
 body.page h2 { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }

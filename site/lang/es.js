@@ -44,10 +44,6 @@ export default {
   'Skills · Thiago López Bello': 'Habilidades · Thiago López Bello',
   'Languages and tools, each with the projects that use them.': 'Lenguajes y herramientas, cada uno con los proyectos que lo usan.',
   'Skills: what my public projects are built with, and where to see each.': 'Habilidades: con qué están hechos mis proyectos públicos, y dónde ver cada una.',
-  'Contact': 'Contacto',
-  'Contact · Thiago López Bello': 'Contacto · Thiago López Bello',
-  'Where to find me online.': 'Dónde encontrarme en línea.',
-  'Contact: where to find me online.': 'Contacto: dónde encontrarme en línea.',
 
   // Areas and groups (areas.js)
   'All areas': 'Todas las áreas',
