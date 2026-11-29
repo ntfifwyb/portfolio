@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Write site/devstats.js: a snapshot of a few all-time development numbers from devstats
 (the user's stats tool, linked onto PATH by claude-toolkit's install), shown at the bottom
-of the home page. Run it by hand before a deploy; the site itself stays static.
+of the home page. The site itself stays static: tools/refresh-devstats.mjs runs this with
+--refresh on a timer and redeploys when the numbers change (claude-toolkit's ./install sets
+up the timer).
 
 Only aggregate counts go out (the repo and the site are public): no $ amounts, no
 project, handoff or task names, no paths.
 """
+import argparse
 import datetime
 import importlib.machinery
 import importlib.util
@@ -62,10 +65,20 @@ def snapshot(d):
 
 
 def main():
-    s = snapshot(devstats())
-    OUT.write_text("// Written by tools/devstats-snapshot.py: all-time numbers from devstats, all machines.\n"
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--refresh", action="store_true",
+                    help="first fetch GitHub's counts and sync with the other machines")
+    ap.add_argument("--out", type=Path, default=OUT, help=f"where to write (default {OUT.name})")
+    args = ap.parse_args()
+    d = devstats()
+    if args.refresh:
+        d.run_github()
+        if not (st := d.run_sync()).get("ok"):
+            print(f"devstats-snapshot: sync failed ({st.get('msg')}); using what is here", file=sys.stderr)
+    s = snapshot(d)
+    args.out.write_text("// Written by tools/devstats-snapshot.py: all-time numbers from devstats, all machines.\n"
                    f"export default {json.dumps(s, indent=2)};\n")
-    print(f"devstats-snapshot: wrote {OUT.name} ({s['date']})")
+    print(f"devstats-snapshot: wrote {args.out} ({s['date']})")
 
 
 if __name__ == "__main__":

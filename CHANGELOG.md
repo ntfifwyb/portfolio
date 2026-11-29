@@ -5,6 +5,14 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-29
+
+### Added
+
+- The devstats numbers at the bottom of the home page keep themselves current: a timer
+  checks every 2 hours and redeploys the site when they went up
+  (`tools/refresh-devstats.mjs`, set up by claude-toolkit's `./install`).
+
 ## [0.12.0] - 2026-11-29
 
 ### Added

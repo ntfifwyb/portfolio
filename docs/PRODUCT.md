@@ -75,8 +75,16 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
   is down. Scrolling up slides the line back to its place, 62%, and the stats fold again.
   The page getting shorter under a reader at the bottom (opened words can be shorter
   than their pills) doesn't count as scrolling up.
-- Refresh the snapshot before a deploy with `tools/devstats-snapshot.py` (it imports
-  `devstats`, which claude-toolkit's `./install` links onto PATH).
+- The snapshot refreshes itself: every 2 hours a systemd user timer
+  (`portfolio-devstats.timer`, set up by claude-toolkit's `./install` on each machine with
+  this repo cloned) runs `tools/refresh-devstats.mjs`. It writes a fresh snapshot
+  (`tools/devstats-snapshot.py --refresh`: GitHub's counts and every machine's devstats sync
+  first) into a copy of `origin/main`'s `site/` and deploys that copy when a count went up.
+  A machine whose counts are lower than the live ones anywhere (it hasn't seen another
+  machine's latest sync) leaves the site alone. The working tree is never deployed by it,
+  and the committed `site/devstats.js` is only the fallback for a manual deploy, which the
+  next tick corrects. `--dry-run` says what it would do. Needs `wrangler login` on the
+  machine; logs: `journalctl --user -u portfolio-devstats`.
 
 ![The stats unfurling as the line slides down](img/home-stats.png)
 
@@ -151,4 +159,4 @@ is left over.
 ## Deploy
 
 `npx wrangler pages deploy` (reads `wrangler.toml`: project `portfolio-website`, files in
-`site/`) to the `*.pages.dev` URL.
+`site/`) to the `*.pages.dev` URL. The devstats timer deploys too (see the stats above).

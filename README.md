@@ -15,6 +15,7 @@ what it does: [docs/PRODUCT.md](docs/PRODUCT.md).
 python3 -m http.server -d site 8000   # then open http://localhost:8000
 ./.local-ci                            # syntax check and unit tests (node --test)
 npx wrangler pages deploy              # deploy site/ to Cloudflare Pages
+tools/refresh-devstats.mjs --dry-run   # what the 2-hourly devstats timer would deploy
 ```
 
 Code is MIT ([LICENSE](LICENSE)); texts, screenshots and videos are all rights reserved.
