@@ -6,9 +6,9 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 
 - Static site in `site/` (HTML, CSS, ES modules; no build step, no web fonts), served by
   Cloudflare Pages.
-- Header (name, Skills and Contact links, a one-line hint), a sticky bar (`N of M letters
-  unfurled`), the page itself in one column, the plain **All projects** list (folded in a
-  `<details>`), and a footer (GitHub and LinkedIn links, a licence line). On screens at least 64rem wide, a fixed side panel
+- Header (name, Skills and Contact links), a sticky bar (`N of M letters unfurled`, the
+  stats included once they are in), the page itself in one column, the plain **All
+  projects** list (folded in a `<details>`), the stats, and a footer (GitHub and LinkedIn links, a licence line). On screens at least 64rem wide, a fixed side panel
   right of the column holds the Huffman tree, or a preview while a project is hovered.
 - The page is, in order: an intro sentence, then each area (`Area. Its line.`), its groups
   (`GROUP · its line`) and their projects (name, line, `github.com/<repo>`). A project's
@@ -49,11 +49,36 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 - The side panel draws the page's own Huffman tree (`site/huffman.js`, pure,
   unit-tested), built from the letter counts of the page in the current language: root at
   the top, common letters near it on short codes, rare ones deep; leaves are labelled
-  where there is room (about 9 px per leaf). A caption below says what it is. Rebuilt on
-  each language switch.
+  where there is room (about 9 px per leaf). No caption. Rebuilt on each language switch.
 - Each token that opens lights up the paths of its letters, which fade over about 0.8 s.
   It only animates while something is fading; under reduced motion it stays still.
 - On wide screens the reading line stops at the column, so it doesn't cross the tree.
+
+## Stats
+
+- Below All projects, filling the room under the reading line at the bottom of the page
+  (`site/stats.js`, pure, unit-tested), in two columns where there is room:
+  - **This site**, measured in the visitor's browser once the page has loaded (Resource
+    Timing): its size as sent and the number of files, the load time, requests to other
+    sites (0), and the page's letters with what LZ77 made of them.
+  - **How it was made**: all-time numbers from devstats (all machines), from the snapshot
+    in `site/devstats.js`: Claude Code sessions, active hours and turns, output tokens,
+    cache hit rate, pull requests opened and merged, commits on GitHub, lines added and
+    removed and in how many repos, local CI runs and pass rate, autopilot sessions,
+    projects started. No $ amounts and no project or task names (the repo is public; a
+    test checks the snapshot holds only a date and numbers).
+- They are compressed like the page, with LZ77 run over the page and the stats together,
+  so the stats copy from the page's text (`↶2583·4`).
+- Scrolled all the way down, the reading line slides down (easing out over about a
+  second, `slide` in `site/unfurl.js`) to just below the stats, never off the screen, and
+  the stats open as it passes them, at the decoder's pace. They only open while the line
+  is down. Scrolling up slides the line back to its place, 62%, and the stats fold again.
+  The page getting shorter under a reader at the bottom (opened words can be shorter
+  than their pills) doesn't count as scrolling up.
+- Refresh the snapshot before a deploy with `tools/devstats-snapshot.py` (it imports
+  `devstats`, which claude-toolkit's `./install` links onto PATH).
+
+![The stats unfurling as the line slides down](img/home-stats.png)
 
 ## Previews
 

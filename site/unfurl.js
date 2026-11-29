@@ -38,3 +38,22 @@ export const wantOpen = (top, line, open, slack = 48) => top < (open ? line + sl
 export const SLOW_MS = 450;
 export const FAST_MS = 12;
 export const gapAfter = (n) => Math.max(FAST_MS, SLOW_MS * 0.8 ** n);
+
+// The reading line's resting place, in px from the viewport's top. It sits at
+// READING_LINE until the page is scrolled all the way down; then it slides down to the
+// bottom of the stats (`statsBottom`, px from the viewport's top), never off the screen
+// and never above its usual place. Scrolling up brings it back.
+export function lineTarget({ height, low, statsBottom }) {
+  const base = height * READING_LINE;
+  return low ? Math.min(height - 4, Math.max(base, statsBottom + 8)) : base;
+}
+
+// Is the page scrolled all the way down (within a couple of px of rounding)?
+export const atBottom = (scrollY, height, scrollHeight) => scrollY + height >= scrollHeight - 2;
+
+// One frame of the slide: from `y` toward `target` after `dt` ms, easing out over about
+// a second; it lands exactly once it is within half a pixel.
+export function slide(y, target, dt, tau = 280) {
+  const next = y + (target - y) * (1 - Math.exp(-dt / tau));
+  return Math.abs(target - next) < 0.5 ? target : next;
+}

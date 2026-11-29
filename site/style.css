@@ -32,7 +32,7 @@ a:hover, a:focus-visible { color: #fff; text-decoration-color: #fff; }
 a:focus-visible, button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
 
 /* Home: the page as its compressed form. */
-body.home main { padding-bottom: 45vh; } /* room for the last tokens to reach the line */
+body.home main { padding-bottom: 1rem; }
 
 .bar {
   position: sticky;
@@ -80,7 +80,8 @@ body.home main { padding-bottom: 45vh; } /* room for the last tokens to reach th
 @keyframes pour { from { background: var(--fg); color: #000; } }
 @media (prefers-reduced-motion: reduce) { .ref.open .txt { animation: none; } }
 
-/* The reading line, fixed across the screen (its height is set from unfurl.js). */
+/* The reading line, fixed across the screen; main.js sets its height (READING_LINE in
+   unfurl.js) and slides it down to the stats once the page is scrolled to the bottom. */
 .reading-line { position: fixed; left: 0; right: 0; z-index: 3; border-top: 1px dashed #3a3a3a; pointer-events: none; }
 .reading-line span { position: absolute; right: 1.5rem; top: -1.4em; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #555; }
 
@@ -91,6 +92,14 @@ details.all summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; lett
 #all ul { list-style: none; margin: 0; padding: 0; }
 #all li { margin: 0 0 0.45rem; font-size: 0.85rem; line-height: 1.35; }
 #all li span, #all li small { display: block; color: var(--dim); }
+
+/* The stats under the page: they fill the room below the reading line at the bottom
+   of the page, where the line slides down through them. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 2rem; align-content: start; min-height: 40vh; margin-top: 1.5rem; }
+.stats .group { display: grid; gap: 0.3rem; align-content: start; }
+.stats .blk.area { font-size: 1.2rem; margin: 0 0 0.2rem; padding-top: 0.8rem; }
+.blk.stat { font-size: 0.78rem; line-height: 1.4; }
+.blk.stat.note { color: var(--dim); font-size: 0.7rem; }
 
 /* The side panel, right of the column where there is room: the page's Huffman tree,
    covered by a project's screenshot (greyscale, to stay monochrome) while the project
@@ -107,7 +116,6 @@ details.all summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; lett
 }
 .tree { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .tree canvas { flex: 1; min-height: 0; width: 100%; }
-.tree p { margin: 0.5rem 0 0; max-width: 40rem; font-size: 0.72rem; line-height: 1.4; color: #666; }
 #side.peek .tree { visibility: hidden; }
 #preview { position: absolute; top: 0; left: 0; width: min(100%, 40rem); margin: 0; background: #000; border: 1px solid var(--line); }
 #preview[hidden] { display: none; }
