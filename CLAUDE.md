@@ -1,8 +1,9 @@
 # portfolio
 
 The user's personal portfolio as a standalone website on their own domain, the link that
-goes on their CV. Projects are shown as a rotating, recursive tesseract (hand-written 4D
-wireframe, monochrome on true black), with a plain project list beside it.
+goes on their CV. The concept is now the decompressor (everything starts squashed and unpacks
+as you read; design still open, see `docs/DECISIONS.md` 2026-11-29). The live site still shows
+the old tesseract until the redesign ships.
 
 The spec is `docs/BRIEF.md`; decisions are in `docs/DECISIONS.md`. Read both before work.
 PR work follows **github-development-workflow** (self-merge allowed). The repo is public.

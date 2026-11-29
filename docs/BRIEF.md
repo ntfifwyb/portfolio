@@ -43,8 +43,9 @@ to put on a CV.
 - A website served on the user's own domain.
 - Sections the user listed: projects, skills, contact, hobbies, blog, "..." (blog is
   Later; list not final).
-- Projects shown as a tesseract: a rotating 4D hypercube whose structure organises the
-  projects. It must stay a tesseract even as project categories grow (user).
+- Projects shown as a decompressor: everything starts squashed and decompresses as the
+  visitor reads; the whole site stays a few KB (user, 2026-11-29; replaced the tesseract).
+  The design itself is still open.
 - A plain text list of all projects.
 - Pages for skills, hobbies, contact.
 - Hover previews (screenshot, video) for every project.
@@ -72,7 +73,8 @@ to put on a CV.
 
 - Separate from the GitHub profile README project (`ntfifwyb/ntfifwyb`).
 - MVP success = live on the domain and linked from the CV.
-- Creative concept: the tesseract. It stays a tesseract as categories grow.
+- Creative concept: the decompressor (2026-11-29). Until 2026-11-29 it was the tesseract;
+  the tesseract notes below are history, kept for context.
 - Growth: recursive. 8 top cells, AI is the inner cube; opening a cell zooms into a
   tesseract of its own (groups, then projects).
 - Time is a 4th-axis feature: rotating through w shows the portfolio at past dates. Later,
@@ -103,6 +105,8 @@ to put on a CV.
   library.
 
 ## Open questions *
+
+- Which decompressor design? The next session prototypes about five directions to choose from.
 
 - [x] Main job of the site? → Projects, skills, contact, hobbies, blog, "..." (more than a
       project showcase).
@@ -201,3 +205,4 @@ to put on a CV.
 - 2026-11-28: round answers (previews for all, Claude-drafted translations, hand-edited data, no 3D library).
 - 2026-11-28: round answers (pages.dev first, Claude-drafted skills, MIT/content reserved, first session = live tesseract).
 - 2026-11-28: idea → ready
+- 2026-11-29: concept changed to the decompressor; design open, ~5 directions to prototype.
