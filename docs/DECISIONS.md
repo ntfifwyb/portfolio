@@ -107,8 +107,16 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 - **How does Huffman's pacing fit Unfurl?** Tokens that cross the line queue up and a decoder opens them in order: 450 ms before the second, each wait 0.8 of the last, down to 12 ms, counted over the visit. Reason: the first few open visibly one by one; after ~15 the decoder keeps up with any scroll. Decided by Claude, pending review.
 - **When do tokens fold?** Only while scrolling up, once 48 px below the line. Reason: opening words reflows the text; folding on reflow made tokens flicker open and shut. Decided by Claude, pending review.
 - **Fonts?** System fonts only (a Georgia serif for the intro and areas, the monospace elsewhere), no Google Fonts as in the prototypes. Reason: the site stays a few KB with no third-party request. Decided by Claude, pending review.
-- **Stats?** Only `N of M letters unfurled` and the Unfurl everything button in a sticky bar. Reason: the button is the accessible and impatient way through; more counters were the noise the user turned down. Decided by Claude, pending review.
+- **Stats?** Only `N of M letters unfurled` and the Unfurl everything button in a sticky bar. *Button removed 2026-11-29.* Reason: the button is the accessible and impatient way through; more counters were the noise the user turned down. Decided by Claude, pending review.
 - **Where do previews show?** Fixed beside the column, on hover or focus, only on screens 64rem or wider. Reason: no room beside the text on phones, and phones have no hover. Decided by Claude, pending review.
 - **The plain project list?** Kept, folded under **All projects** below the page. Reason: the brief's Must; the unfurled page already lists everything, so the list needn't take the space. Decided by Claude, pending review.
 - **Screen readers?** They read the full text: pills are `aria-hidden` and a closed token's words stay in the page, visually hidden. Decided by Claude, pending review.
 - **Data and texts?** `cell` fields, the 8-children limit and the hash links left with the tesseract; the portfolio's line and the skills Compression (now with this site) and 4D geometry (now only higher-dimensions) changed to match. Decided by Claude, pending review.
+
+## 2026-11-29 (side panel)
+
+- **Unfurl everything button?** Removed. Reason: user's choice, 2026-11-29. Reduced motion still starts the page open, and screen readers always had the full text.
+- **The empty right side on big screens?** The Huffman tree from the prototype, covered by the project's preview on hover. Reason: user's choice, 2026-11-29.
+- **What does the tree show?** The real Huffman tree of the page's letter counts in the current language, as DEFLATE codes LZ77's output; each opening token lights up its letters' paths, fading in ~0.8 s. No bit stream, walking light or bit counters from the prototype. Reason: keeps it tied to what the page does without adding the noise the user turned down. Decided by Claude, pending review.
+- **Where does the reading line end?** At the column on wide screens, so it doesn't cut through the tree. Decided by Claude, pending review.
+- **Preview size?** It fills the panel's width, up to 40rem (was 22rem). Reason: the side "becomes the preview". Decided by Claude, pending review.

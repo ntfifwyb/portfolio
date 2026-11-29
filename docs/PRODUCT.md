@@ -7,8 +7,9 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
 - Static site in `site/` (HTML, CSS, ES modules; no build step, no web fonts), served by
   Cloudflare Pages.
 - Header (name, Skills and Hobbies links, a one-line hint), a sticky bar (`N of M letters
-  unfurled` and an **Unfurl everything** button), the page itself in one column, the plain
-  **All projects** list (folded in a `<details>`), and a licence line.
+  unfurled`), the page itself in one column, the plain **All projects** list (folded in a
+  `<details>`), and a licence line. On screens at least 64rem wide, a fixed side panel
+  right of the column holds the Huffman tree, or a preview while a project is hovered.
 - The page is, in order: an intro sentence, then each area (`Area. Its line.`), its groups
   (`GROUP · its line`) and their projects (name, line, `github.com/<repo>`). A project's
   name links to its live page, else its GitHub page; the repo line links to GitHub only
@@ -37,18 +38,29 @@ What the site does today. The plan is in [BRIEF.md](BRIEF.md); choices in [DECIS
   any scroll.
 - Scrolling back up folds tokens again once they are 48 px below the line. Folding only
   happens on the way up, so text reflowing as words open never folds anything.
-- **Unfurl everything** opens every token at once; **Fold it back up** returns to
-  scrolling. Under `prefers-reduced-motion` everything starts open, with no flash.
+- There is no button to open everything: scrolling is the way through. Under
+  `prefers-reduced-motion` everything starts open, with no flash.
 - Screen readers get the full text: the pills are `aria-hidden`, and a closed token's
   words stay in the page, visually hidden.
 - Literal letters are bright, pills dim grey; monochrome on true black.
 
+## The Huffman tree
+
+- The side panel draws the page's own Huffman tree (`site/huffman.js`, pure,
+  unit-tested), built from the letter counts of the page in the current language: root at
+  the top, common letters near it on short codes, rare ones deep; leaves are labelled
+  where there is room (about 9 px per leaf). A caption below says what it is. Rebuilt on
+  each language switch.
+- Each token that opens lights up the paths of its letters, which fade over about 0.8 s.
+  It only animates while something is fading; under reduced motion it stays still.
+- On wide screens the reading line stops at the column, so it doesn't cross the tree.
+
 ## Previews
 
 - While a project on the page or in All projects is hovered or focused, its screenshot
-  (`preview` in `site/areas.js`, a 640 px WebP in `site/previews/`) shows greyscale,
-  fixed beside the column with its name. Only on screens at least 64rem wide, where there
-  is room beside the text.
+  (`preview` in `site/areas.js`, a 640 px WebP in `site/previews/`) covers the tree in the
+  side panel, greyscale, up to 40rem wide, with its name. Only on screens at least 64rem
+  wide.
 
 ![A preview beside the page](img/home-preview.png)
 

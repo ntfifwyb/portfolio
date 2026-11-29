@@ -16,11 +16,14 @@
     <p data-i18n>This page arrives compressed: letters, plus copy tokens like ↶86·12 (go back 86 letters, copy 12). Scroll, and each token that crosses the dashed reading line opens into its words.</p>
   </header>
   <main>
-    <div class="bar"><span><b id="shown">0</b> <span data-i18n>of</span> <b id="total">0</b> <span data-i18n>letters unfurled</span></span> <button type="button" id="unfurl"></button></div>
+    <div class="bar"><span><b id="shown">0</b> <span data-i18n>of</span> <b id="total">0</b> <span data-i18n>letters unfurled</span></span></div>
     <div id="page"></div>
     <details class="all"><summary data-i18n>All projects</summary><div id="all"></div></details>
   </main>
-  <figure id="preview" hidden><img alt=""><figcaption></figcaption></figure>
+  <aside id="side">
+    <div class="tree"><canvas aria-hidden="true"></canvas><p data-i18n>This page's Huffman tree, from its own letter counts: common letters sit near the top on short codes, rare ones deep. Each word that unfurls lights up its letters' paths.</p></div>
+    <figure id="preview" hidden><img alt=""><figcaption></figcaption></figure>
+  </aside>
   <div class="reading-line" aria-hidden="true"><span data-i18n>reading line</span></div>
   <footer data-i18n>Code MIT · texts and images all rights reserved</footer>
   <script type="module" src="main.js"></script>

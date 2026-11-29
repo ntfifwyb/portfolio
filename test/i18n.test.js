@@ -54,7 +54,7 @@ function sourceTexts() {
 const source = sourceTexts();
 
 test('the source texts are found: pages, tree, skills, script strings', () => {
-  for (const s of ['All projects', 'Nothing here yet.', 'Language', 'Learning', 'Coming soon.', 'Vulkan', 'Unfurl everything', 'reading line', 'in',
+  for (const s of ['All projects', 'Nothing here yet.', 'Language', 'Learning', 'Coming soon.', 'Vulkan', "This page's Huffman tree, from its own letter counts: common letters sit near the top on short codes, rare ones deep. Each word that unfurls lights up its letters' paths.", 'reading line', 'in',
     'Code MIT · texts and images all rights reserved', 'Hobbies · Thiago López Bello']) {
     assert.ok(source.has(s), s);
   }
