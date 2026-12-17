@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Keep the live site's devstats numbers current: take origin/main's site/, write a fresh
 // snapshot into it (devstats-snapshot.py --refresh: GitHub's counts and every machine's
-// sync first), and deploy it to Cloudflare Pages when the numbers moved. The working tree
+// sync first), and deploy it to the Cloudflare Worker when the numbers moved. The working tree
 // is never touched, so a branch in progress here doesn't go live.
 //
 // Run by a systemd user timer that claude-toolkit's ./install sets up on every machine
@@ -16,8 +16,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const LIVE = 'https://portfolio-website-3e6.pages.dev/devstats.js';
-export const PROJECT = 'portfolio-website';
+export const LIVE = 'https://portfolio.ntfifwyb.workers.dev/devstats.js';
 // Shares, not counts: they can go down without the snapshot being stale.
 const RATES = new Set(['date', 'cacheHit', 'ciPass']);
 
@@ -66,9 +65,8 @@ async function main(dryRun) {
     console.log(`refresh-devstats: ${{ deploy: 'numbers moved; deploying', same: 'up to date',
       behind: 'another machine has fresher numbers live; not deploying' }[what]}`);
     if (what !== 'deploy' || dryRun) return;
-    run('npx', ['--yes', 'wrangler', 'pages', 'deploy', 'site', '--project-name', PROJECT,
-      '--branch', 'main', '--commit-message', `devstats ${next.date}`, '--commit-dirty=true'],
-    { cwd: tmp, stdio: 'inherit' });
+    run('npx', ['--yes', 'wrangler', 'deploy', '--message', `devstats ${next.date}`],
+      { cwd: tmp, stdio: 'inherit' });
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
