@@ -5,6 +5,13 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-17
+
+### Changed
+
+- The site moved to <https://portfolio.ntfifwyb.workers.dev/>, a Cloudflare Worker serving
+  the same static files; the old `portfolio-website-3e6.pages.dev` address redirects there.
+
 ## [0.14.0] - 2026-11-29
 
 ### Changed

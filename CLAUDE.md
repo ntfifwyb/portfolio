@@ -6,14 +6,14 @@ as you read; the design is Unfurl with Huffman's speed-up, see `docs/DECISIONS.m
 
 The spec is `docs/BRIEF.md`; decisions are in `docs/DECISIONS.md`. Read both before work.
 PR work follows **github-development-workflow** (self-merge allowed). The repo is public.
-Deploy target: Cloudflare Pages (`*.pages.dev` until the user buys a domain).
+Deploy target: the Cloudflare Worker `portfolio` serving site/ (`portfolio.ntfifwyb.workers.dev` until the user buys a domain).
 
 ## Autopilot
 
-- Autopilot may deploy to the `*.pages.dev` URL unattended (user, 2026-11-28), with
-  `npx wrangler pages deploy`. Anything touching a real domain waits for the user.
+- Autopilot may deploy to the `*.workers.dev` URL unattended (user, 2026-11-28), with
+  `npx wrangler deploy`. Anything touching a real domain waits for the user.
 - If `npx wrangler whoami` says not authenticated, don't stop: finish and merge the code,
-  then put `- [needs the user to run wrangler login] deploy to *.pages.dev` in the later
+  then put `- [needs the user to run wrangler login] deploy to *.workers.dev` in the later
   file and take the next task.
 - No email yet: it comes with the domain's own address. No hobbies section (user,
   2026-11-29).

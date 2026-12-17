@@ -154,3 +154,4 @@ Each entry: question, choice, reason. From the backlog brief (2026-11-28) unless
 
 - **Contact page?** Removed: the GitHub and LinkedIn links take the Contact link's place in the home page header (`Skills · GitHub · LinkedIn`). Reason: user's choice, 2026-11-29. Supersedes "Page or footer? Both" above.
 - **Footers?** Keep GitHub and LinkedIn, drop the Contact link. Decided by Claude, pending review.
+- **Moved from Pages to a Worker named `portfolio` (2026-12-17, user).** The user asked for `portfolio` without `-website`; Pages projects can't be renamed and their `*.pages.dev` names are first-come (hence `-3e6`). All the user's sites now go on Cloudflare Workers serving static assets at `<project>.ntfifwyb.workers.dev` (workspace rule). Live at `https://portfolio.ntfifwyb.workers.dev`; the old Pages project serves only a redirect there. Supersedes "Classic Pages or Workers?" above.

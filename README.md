@@ -4,7 +4,7 @@ The user's personal portfolio as a standalone website on their own domain, the l
 goes on their CV. The home page is a decompressor: it shows itself LZ77-compressed and
 unfurls as you read.
 
-Live: <https://portfolio-website-3e6.pages.dev/>
+Live: <https://portfolio.ntfifwyb.workers.dev/>
 
 Status: the decompressor with its Huffman tree beside it, every public project, a project list, previews, a skills page, stats at the bottom, in English, Spanish, German and Esperanto (v0.14.0). Spec: [docs/BRIEF.md](docs/BRIEF.md);
 what it does: [docs/PRODUCT.md](docs/PRODUCT.md).
@@ -14,7 +14,7 @@ what it does: [docs/PRODUCT.md](docs/PRODUCT.md).
 ```sh
 python3 -m http.server -d site 8000   # then open http://localhost:8000
 ./.local-ci                            # syntax check and unit tests (node --test)
-npx wrangler pages deploy              # deploy site/ to Cloudflare Pages
+npx wrangler deploy                    # deploy site/ to the Cloudflare Worker
 tools/refresh-devstats.mjs --dry-run   # what the 2-hourly devstats timer would deploy
 ```
 
